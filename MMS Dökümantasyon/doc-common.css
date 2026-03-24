@@ -1,0 +1,100 @@
+/* MMS Dokümantasyon Ortak Stilleri */
+:root {
+  --epc-primary: #1e3a5f;
+  --epc-accent: #7cb342;
+  --epc-text: #1a1a1a;
+  --epc-muted: #555;
+  --epc-border: #ddd;
+}
+
+* { box-sizing: border-box; }
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: var(--epc-text);
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem;
+  font-size: 11pt;
+}
+
+/* Antetli kağıt */
+.doc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid var(--epc-primary);
+}
+.doc-header img {
+  height: 48px;
+  object-fit: contain;
+}
+.doc-meta {
+  text-align: right;
+  font-size: 0.9rem;
+  color: var(--epc-muted);
+}
+.doc-meta strong { color: var(--epc-text); }
+
+/* PDF butonu */
+.pdf-btn-wrap {
+  margin: 1.5rem 0;
+  text-align: center;
+}
+.pdf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  background: var(--epc-primary);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.pdf-btn:hover { background: #2a4a7a; }
+.pdf-btn svg { width: 18px; height: 18px; }
+
+/* Yazdırma sırasında butonu gizle */
+@media print {
+  .pdf-btn-wrap, .no-print { display: none !important; }
+  body { padding: 1rem; }
+  .doc-header { margin-bottom: 1rem; }
+}
+
+h1 { color: var(--epc-primary); font-size: 1.5rem; margin-top: 1.5rem; }
+h2 { color: var(--epc-primary); font-size: 1.2rem; margin-top: 1.2rem; }
+h3 { font-size: 1.05rem; margin-top: 1rem; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+  font-size: 0.9rem;
+}
+th, td { border: 1px solid var(--epc-border); padding: 0.5rem 0.75rem; text-align: left; }
+th { background: #f5f5f5; font-weight: 600; }
+code { background: #f0f0f0; padding: 0.15rem 0.4rem; border-radius: 3px; font-size: 0.9em; }
+pre { background: #f8f8f8; padding: 1rem; overflow-x: auto; border-radius: 4px; font-size: 0.85rem; }
+.diagram {
+  background: #fafafa;
+  padding: 1rem;
+  margin: 1rem 0;
+  border-radius: 6px;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+.diagram svg {
+  max-width: 100%;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+@media print {
+  .diagram { break-inside: avoid; }
+}
+.footer-note { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--epc-border); font-size: 0.85rem; color: var(--epc-muted); }

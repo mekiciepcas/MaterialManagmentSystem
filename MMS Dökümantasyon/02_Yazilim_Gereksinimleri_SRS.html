@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>MMS Yazılım Gereksinimleri (SRS)</title>
+  <link rel="stylesheet" href="doc-common.css" />
+</head>
+<body>
+  <header class="doc-header">
+    <img src="../EPC_logo1.png" alt="EPC Energy Power Conversion" />
+    <div class="doc-meta">
+      <strong>Materyal Yönetim Sistemi</strong><br />
+      Yazılım Gereksinimleri (SRS)<br />
+      Doküman Kodu: MMS-SRS-001 | Rev: 1.0<br />
+      Hazırlayan: Mücahit Ekici
+    </div>
+  </header>
+
+  <div class="pdf-btn-wrap no-print">
+    <button class="pdf-btn" onclick="window.print()">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+      PDF'e Çevir
+    </button>
+  </div>
+
+  <h1>1. Yazılım Gereksinimleri (SRS)</h1>
+
+  <h2>1.1 Doküman Bilgisi</h2>
+  <table>
+    <tr><th>Özellik</th><th>Değer</th></tr>
+    <tr><td>Doküman Adı</td><td>MMS Yazılım Gereksinimleri Spesifikasyonu</td></tr>
+    <tr><td>Doküman Kodu</td><td>MMS-SRS-001</td></tr>
+    <tr><td>Revizyon</td><td>1.0</td></tr>
+    <tr><td>Kapsam</td><td>Materyal Yönetim Sistemi (MMS) fonksiyonel ve fonksiyonel olmayan gereksinimler</td></tr>
+    <tr><td>İlişkili Doküman</td><td>MMS-KK-001 Kullanıcı Kılavuzu</td></tr>
+  </table>
+
+  <h2>1.2 Revizyon Geçmişi</h2>
+  <table>
+    <tr><th>Rev</th><th>Tarih</th><th>Değişiklik</th><th>Hazırlayan</th></tr>
+    <tr><td>1.0</td><td>-</td><td>İlk yayın</td><td>Mücahit Ekici</td></tr>
+  </table>
+
+  <h2>1.3 İçindekiler</h2>
+  <ol>
+    <li>Doküman Bilgisi</li>
+    <li>Amaç ve Kapsam</li>
+    <li>Tanımlar ve Kısaltmalar</li>
+    <li>Referans Dokümanlar</li>
+    <li>Genel Açıklama</li>
+    <li>Fonksiyonel Gereksinimler ve Kabul Kriterleri</li>
+    <li>Kullanıcı Rolleri ve Yetkiler</li>
+    <li>Fonksiyonel Olmayan Gereksinimler</li>
+    <li>Güvenlik Gereksinimleri</li>
+    <li>Arayüz Gereksinimleri</li>
+    <li>Veri Gereksinimleri</li>
+    <li>Hata Yönetimi Gereksinimleri</li>
+    <li>Uyumluluk ve Mobil Destek</li>
+    <li>Ortak Sunucu Kullanımı ve IT Rolü</li>
+    <li>Kapsam Dışı</li>
+    <li>Ekler</li>
+  </ol>
+
+  <h2>1.4 Amaç ve Kapsam</h2>
+  <p><strong>Amaç:</strong> Bu doküman, MMS yazılımının fonksiyonel ve teknik gereksinimlerini tanımlar; proje paydaşları ve geliştirme ekibi için referans oluşturur.</p>
+  <p><strong>Kapsam:</strong> Proje yönetimi, cihaz/ürün yönetimi, parça kataloğu, üretim taraması, revizyon işlemleri, maliyet hesaplama ve raporlama. Kurulum ve altyapı gereksinimleri Kurulum Rehberi'nde yer alır.</p>
+
+  <h2>1.5 Tanımlar ve Kısaltmalar</h2>
+  <table>
+    <tr><th>Terim</th><th>Açıklama</th></tr>
+    <tr><td>Proje</td><td>Proje takibi yapılan müşteri siparişi ve iş paketi</td></tr>
+    <tr><td>Cihaz / Ürün</td><td>Proje altında üretilen sistemler</td></tr>
+    <tr><td>Parça</td><td>Cihazın alt kaleminde bulunan komponentler; QR veya barkod ile tanımlanır</td></tr>
+    <tr><td>BOM</td><td>Bill of Materials – Cihaz alt kalem parça listesi</td></tr>
+    <tr><td>Revizesiz</td><td>İlk işleme; parçanın cihaz kalemi olarak yapılan ilk tanımlaması</td></tr>
+    <tr><td>Revizeli</td><td>Değişiklik; parça daha önce tanımlanmış ancak daha sonra değiştirilmiş veya eklenmiş</td></tr>
+    <tr><td>SRS</td><td>Software Requirements Specification – Yazılım Gereksinimleri Spesifikasyonu</td></tr>
+  </table>
+
+  <h2>1.6 Referans Dokümanlar</h2>
+  <ul>
+    <li>MMS-KK-001: MMS Kullanıcı Kılavuzu</li>
+    <li>MMS-MIM-001: MMS Mimari Dokümanı</li>
+    <li>MMS-VT-001: MMS Veritabanı Şema Dokümanı</li>
+  </ul>
+
+  <hr />
+  <h1>2. Genel Açıklama</h1>
+
+  <h2>2.1 Ürün Perspektifi</h2>
+  <p>MMS (Materyal Yönetim Sistemi), UPS, redresör ve inverter cihazlarının üretiminde kullanılan parçaları QR/barkod ile takip eden web tabanlı bir uygulamadır. Proje → Cihaz → Parça hiyerarşisi üzerinden çalışır. Her proje ve cihaz için hangi parçaların tanımlandığını kaydeder, maliyet hesaplar.</p>
+
+  <h2>2.2 Kullanıcı Sınıfları</h2>
+  <p>Hedef kitle: Yönetici, Ar-Ge, Üretim, Depo, Test kullanıcıları.</p>
+
+  <hr />
+  <h1>3. Fonksiyonel Gereksinimler</h1>
+
+  <h2>3.1 Gereksinim Listesi</h2>
+  <p>Aşağıdaki tabloda her gereksinim kimlik numarası, açıklama, iş faydası ve öncelik ile tanımlanmıştır.</p>
+  <table>
+    <tr><th>ID</th><th>Gereksinim</th><th>İş Faydası</th><th>Öncelik</th></tr>
+    <tr><td>FR-01</td><td>Proje oluşturma, listeleme, filtreleme</td><td>Üretim projelerini tek yerden yönetmek</td><td>Yüksek</td></tr>
+    <tr><td>FR-02</td><td>Proje ile CRM teklifi bağlantısı</td><td>Satış teklifi ile üretim maliyetini eşleştirmek</td><td>Yüksek</td></tr>
+    <tr><td>FR-03</td><td>Proje altında ürün/cihaz ekleme</td><td>Her projede kaç cihaz üretildiğini takip etmek</td><td>Yüksek</td></tr>
+    <tr><td>FR-04</td><td>Her cihaz için benzersiz QR kod</td><td>Cihazı barkod/QR ile tanımak</td><td>Yüksek</td></tr>
+    <tr><td>FR-05</td><td>Parça kartları (kod, ad, birim, maliyet)</td><td>Parça bilgilerini merkezi tutmak</td><td>Yüksek</td></tr>
+    <tr><td>FR-06</td><td>BOM ve revizyon yönetimi</td><td>Bir cihazda hangi parçaların olması gerektiğini tanımlamak; revizesiz/revizeli ayrımı</td><td>Yüksek</td></tr>
+    <tr><td>FR-07</td><td>QR/barkod ile parça tanımlama takibi</td><td>Üretimde okutulan parçaları otomatik kaydetmek</td><td>Yüksek</td></tr>
+    <tr><td>FR-08</td><td>Revizyon (parça değişimi, not zorunluluğu)</td><td>Değiştirilen parçaları ve sebebini kaydetmek; Üretim/Test revizyonunda fiziki değişiklik izlenebilirliği</td><td>Yüksek</td></tr>
+    <tr><td>FR-09</td><td>Cihaz ve proje bazlı maliyet hesabı</td><td>Gerçek maliyeti hesaplamak</td><td>Yüksek</td></tr>
+    <tr><td>FR-10</td><td>Özet panosu (KPI, risk, finans)</td><td>Yöneticilere genel bakış sunmak</td><td>Orta</td></tr>
+    <tr><td>FR-11</td><td>CRM Kar/Zarar entegrasyonu</td><td>Teklif kar/zarar hesabına üretim maliyetini vermek</td><td>Orta</td></tr>
+    <tr><td>FR-12</td><td>QR Bul/Oluştur – tanınmayan parça akışı</td><td>Katalogda ara veya yeni parça oluşturarak taramaya devam etmek</td><td>Yüksek</td></tr>
+    <tr><td>FR-13</td><td>Depo Modu (Revizesiz / Revizeli)</td><td>Depo kullanıcısının ilk tanımlama veya değişiklik modunu seçmesi</td><td>Yüksek</td></tr>
+    <tr><td>FR-14</td><td>Etiket yazdırma (Avery L6009)</td><td>Parça ve cihaz QR etiketlerinin standart formatta yazdırılması</td><td>Orta</td></tr>
+  </table>
+
+  <h2>3.2 Kabul Kriterleri</h2>
+  <p>Her fonksiyonel gereksinim için "ne zaman tamamlanmış sayılır?" kriterleri:</p>
+  <table>
+    <tr><th>ID</th><th>Kabul Kriteri</th></tr>
+    <tr><td>FR-01</td><td>Proje listesi 3 sn içinde yüklenir; risk filtresi uygulandığında sonuç güncellenir</td></tr>
+    <tr><td>FR-02</td><td>Proje kaydında crm_offer_id alanı tutulur; CRM sorgusu ile eşleşme sağlanır</td></tr>
+    <tr><td>FR-03</td><td>Ürün ekleme formu sadece ARGE/ADMIN için aktif; kayıt sonrası listede görünür</td></tr>
+    <tr><td>FR-04</td><td>Her cihaz için D-XXXXXXXX formatında benzersiz QR kodu otomatik üretilir</td></tr>
+    <tr><td>FR-05</td><td>Parça adı zorunlu; kod, birim, maliyet opsiyonel; kayıt sonrası katalogda listelenir</td></tr>
+    <tr><td>FR-06</td><td>BOM tablosunda Adet +/-, Kaldır, Revize işlemleri çalışır; Revizesiz/Revize sütunu doğru gösterilir</td></tr>
+    <tr><td>FR-07</td><td>QR okutulduğunda 2 sn içinde parça BOM listesine eklenir veya QR Bul/Oluştur penceresi açılır</td></tr>
+    <tr><td>FR-08</td><td>Üretim/Test revizyonunda not penceresi açılır; not girilmeden işlem tamamlanamaz</td></tr>
+    <tr><td>FR-09</td><td>Cihaz ve proje toplam maliyeti doğru hesaplanır; cihaz adetleri hesaba katılır</td></tr>
+    <tr><td>FR-10</td><td>Dashboard sadece ADMIN'e açık; KPI kartları ve proje tablosu yüklenir</td></tr>
+    <tr><td>FR-11</td><td>mms.v_project_costs view'ı CRM tarafından sorgulanabilir</td></tr>
+    <tr><td>FR-12</td><td>QR tanınmazsa pencerede arama veya yeni parça oluşturma seçeneği sunulur</td></tr>
+    <tr><td>FR-13</td><td>Depo kullanıcısında Revizesiz/Revizeli radio seçenekleri görünür ve işleme etki eder</td></tr>
+    <tr><td>FR-14</td><td>Avery L6009 formatında PDF/print çıktısı alınabilir</td></tr>
+  </table>
+
+  <h2>3.3 Gereksinim İzlenebilirliği</h2>
+  <p>Fonksiyonel gereksinimler Kullanıcı Kılavuzu (MMS-KK-001) süreç tanımları ve kullanım senaryoları ile eşleştirilir.</p>
+
+  <hr />
+  <h1>4. Kullanıcı Rolleri ve Yetkiler</h1>
+
+  <table>
+    <tr><th>Rol</th><th>Yetkiler</th><th>Kısıtlama</th></tr>
+    <tr><td>Yönetici (ADMIN)</td><td>Tüm ekranlar, özet panosu, maliyet/kar görüntüleme</td><td>Yok</td></tr>
+    <tr><td>Ar-Ge (ARGE)</td><td>Proje/ürün oluşturma, finans güncelleme, parça kataloğu</td><td>Özet panosu kapalı</td></tr>
+    <tr><td>Üretim (PRODUCTION)</td><td>Tarama, BOM işlemleri, revizyon; not zorunlu</td><td>Proje/ürün oluşturamaz</td></tr>
+    <tr><td>Depo (DEPO)</td><td>Tarama, BOM işlemleri, Depo Modu seçimi (Revizesiz/Revizeli)</td><td>Proje/ürün oluşturamaz</td></tr>
+    <tr><td>Test (TEST)</td><td>Tarama, BOM işlemleri, revizyon; not zorunlu</td><td>Proje/ürün oluşturamaz</td></tr>
+  </table>
+
+  <h2>4.1 Rol Bazlı Senaryo Özeti</h2>
+  <table>
+    <tr><th>Rol</th><th>Örnek Senaryo</th></tr>
+    <tr><td>Yönetici</td><td>Özet panosunu açar, tüm projelerin maliyet ve kar bilgilerini görür, riskli projeleri tespit eder</td></tr>
+    <tr><td>Ar-Ge</td><td>Yeni proje oluşturur, projeye ürün ekler, satış fiyatını girer</td></tr>
+    <tr><td>Üretim</td><td>Tarama ekranında parça değişikliği yapar; her değişiklikte zorunlu not yazar (Tasarım Hatası, Yanlış montaj vb.)</td></tr>
+    <tr><td>Depo</td><td>Tarama ekranında cihaz seçer, parça QR'larını okutarak ilk tanımlama veya revizyon yapar; Revizesiz/Revizeli mod seçer</td></tr>
+    <tr><td>Test</td><td>Tarama ekranında parça değişikliği yapar; her değişiklikte zorunlu not yazar (Tasarım hatası, Isınma Sorunu, Yanlış montaj vb.)</td></tr>
+  </table>
+
+  <hr />
+  <h1>5. Fonksiyonel Olmayan Gereksinimler</h1>
+
+  <h2>5.1 Performans</h2>
+  <ul>
+    <li>Proje listesi 3 saniye içinde yüklenmeli</li>
+    <li>QR okutma sonrası işlem 2 saniye içinde tamamlanmalı</li>
+    <li>API yanıt süresi ortalama 500 ms altında olmalı</li>
+  </ul>
+
+  <h2>5.2 Kullanılabilirlik</h2>
+  <ul>
+    <li>Çalışma saatleri içinde %99 erişilebilirlik hedeflenir</li>
+    <li>Planlı bakım dışında kesinti olmamalı</li>
+  </ul>
+
+  <h2>5.3 Teknik Bağımlılıklar</h2>
+  <ul>
+    <li>Node.js 18+</li>
+    <li>PostgreSQL 12+</li>
+    <li>Tarayıcı: Chrome, Edge, Firefox (kamera erişimi için HTTPS önerilir)</li>
+  </ul>
+
+  <hr />
+  <h1>6. Güvenlik Gereksinimleri</h1>
+
+  <h2>6.1 Kimlik Doğrulama</h2>
+  <ul>
+    <li>Kullanıcı adı ve şifre ile giriş zorunludur</li>
+    <li>Şifre en az 8 karakter; karmaşıklık politikası uygulanabilir</li>
+    <li>Oturum süresi: 8 saat (yapılandırılabilir)</li>
+  </ul>
+
+  <h2>6.2 Yetkilendirme</h2>
+  <ul>
+    <li>Her işlemde kim yaptı (user_id) kaydedilir</li>
+    <li>Rol bazlı erişim kontrolü (ADMIN, ARGE, URETIM, DEPO, TEST)</li>
+  </ul>
+
+  <hr />
+  <h1>7. Arayüz Gereksinimleri</h1>
+
+  <h2>7.1 Kullanıcı Arayüzü</h2>
+  <ul>
+    <li>Tarayıcıda açılan web sayfası; kamera ile QR okuma desteklenir</li>
+    <li>Responsive tasarım; mobil ve masaüstü uyumlu</li>
+  </ul>
+
+  <h2>7.2 API Sözleşmeleri</h2>
+  <ul>
+    <li>REST API; JSON formatında veri alışverişi</li>
+    <li>CRM entegrasyonu için mms.v_project_costs view'ı kullanılır</li>
+  </ul>
+
+  <hr />
+  <h1>8. Veri Gereksinimleri</h1>
+
+  <h2>8.1 Zorunlu Alanlar</h2>
+  <ul>
+    <li>Parça: ad (zorunlu); kod, birim, maliyet (opsiyonel)</li>
+    <li>Proje: ad, müşteri bilgisi</li>
+    <li>Revizyon: not (zorunlu – Üretim/Test rolleri için)</li>
+  </ul>
+
+  <h2>8.2 Format ve Validasyon</h2>
+  <ul>
+    <li>Cihaz QR formatı: D-XXXXXXXX</li>
+    <li>Parça QR/barkod: sistem tarafından atanır veya kullanıcı girer</li>
+  </ul>
+
+  <hr />
+  <h1>9. Hata Yönetimi Gereksinimleri</h1>
+
+  <ul>
+    <li>Kullanıcıya anlaşılır Türkçe hata mesajları gösterilir</li>
+    <li>API hataları HTTP durum kodları ile döner (400, 401, 404, 500)</li>
+    <li>Kritik hatalar sunucu loglarına yazılır</li>
+  </ul>
+
+  <hr />
+  <h1>10. Uyumluluk ve Mobil Destek</h1>
+
+  <h2>10.1 Tarayıcı Desteği</h2>
+  <ul>
+    <li>Chrome, Edge, Firefox (son 2 sürüm)</li>
+    <li>Kamera erişimi için HTTPS önerilir</li>
+  </ul>
+
+  <h2>10.2 Mobil Uyumluluk</h2>
+  <ul>
+    <li><strong>Responsive tasarım:</strong> Ekran genişliği 320px–1920px aralığında düzgün görüntülenir</li>
+    <li><strong>QR okuma:</strong> Mobil cihaz kamerası ile tarama desteklenir; el terminali veya harici okuyucu da kullanılabilir</li>
+    <li><strong>Dokunmatik kullanım:</strong> Butonlar ve form alanları parmakla rahat kullanılacak boyutta (min 44px)</li>
+    <li><strong>Depo/Üretim sahası:</strong> Tablet ve akıllı telefon üzerinden tarama ekranı kullanılabilir</li>
+    <li><strong>Offline sınırlama:</strong> Uygulama çevrimiçi çalışır; internet kesintisinde işlem yapılamaz</li>
+  </ul>
+
+  <h2>10.3 Çözünürlük Önerileri</h2>
+  <ul>
+    <li>Masaüstü: 1280×720 ve üzeri</li>
+    <li>Tablet: 768×1024 (dikey/yatay)</li>
+    <li>Mobil: 375×667 ve üzeri</li>
+  </ul>
+
+  <hr />
+  <h1>11. Ortak Sunucu Kullanımı ve IT Rolü</h1>
+
+  <h2>11.1 Ortak Sunucu Yapılandırması</h2>
+  <p>MMS, diğer uygulamalarla aynı sunucuda çalışabilir. Ortak kullanımda aşağıdaki bileşenler ve portlar kullanılır:</p>
+  <table>
+    <tr><th>Bileşen</th><th>Adres/Port</th><th>Açıklama</th></tr>
+    <tr><td>Veritabanı</td><td>10.0.0.3:5432</td><td>PostgreSQL; pricing veritabanı</td></tr>
+    <tr><td>API</td><td>Port 4000</td><td>Node.js uygulama sunucusu</td></tr>
+    <tr><td>Frontend</td><td>Port 8080 / epc.mms.local</td><td>Web arayüzü</td></tr>
+  </table>
+
+  <h2>11.2 IT Sorumlulukları</h2>
+  <ul>
+    <li><strong>Sunucu kurulumu:</strong> Node.js, PostgreSQL kurulumu; port çakışması kontrolü</li>
+    <li><strong>Ağ erişimi:</strong> İç ağdan 10.0.0.3 ve ilgili portlara erişim sağlanması</li>
+    <li><strong>Yedekleme:</strong> Veritabanı ve uygulama dosyalarının periyodik yedeklenmesi (Yedekleme ve Güvenlik Planı'na göre)</li>
+    <li><strong>Güncelleme:</strong> Sürüm güncellemelerinde Kurulum Rehberi adımlarının uygulanması</li>
+    <li><strong>İzleme:</strong> API ve veritabanı servislerinin çalışır durumda tutulması</li>
+  </ul>
+
+  <h2>11.3 Port ve Kaynak Paylaşımı</h2>
+  <ul>
+    <li>Port 4000 ve 8080'in başka uygulamalarca kullanılmadığından emin olunmalı</li>
+    <li>Veritabanı bağlantı havuzu paylaşımlı kullanımda dikkatle ayarlanmalı</li>
+  </ul>
+  <footer class="footer-note">
+    <strong>Hazırlayan:</strong> Mücahit Ekici | EPC Energy Power Conversion | MMS Dokümantasyon | MMS-SRS-001 Rev 1.0
+  </footer>
+</body>
+</html>

@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Material Management System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <section id="auth-screen" class="auth-screen">
+      <div class="auth-card">
+        <img id="login-logo" class="brand-logo login-logo" src="/EPC_logo1.png" alt="EPC Logo" />
+        <h1>MMS Giriş</h1>
+        <p>Kullanıcı adı ve şifre ile giriş yapın.</p>
+        <input id="login-username" type="text" placeholder="Kullanıcı adı" />
+        <input id="login-password" type="password" placeholder="Şifre" />
+        <button id="login-btn">Giriş Yap</button>
+        <div id="login-error" class="auth-error"></div>
+      </div>
+    </section>
+
+    <header class="topbar">
+      <div class="brand">
+        <img id="header-logo" class="brand-logo" src="/EPC_logo1.png" alt="EPC Logo" />
+        <span class="brand-title">Material Management System</span>
+      </div>
+      <nav class="nav">
+        <button data-view="dashboard">Dashboard</button>
+        <button data-view="projects">Projeler</button>
+        <button data-view="catalog">Parça Katalog / QR</button>
+        <button data-view="scan">Tarama</button>
+      </nav>
+      <div id="session-box" class="session-box hidden">
+        <span id="session-user"></span>
+        <button id="logout-btn">Çıkış</button>
+      </div>
+    </header>
+
+    <main id="app-root" class="content hidden">
+      <section id="view-dashboard" class="view active">
+        <div id="dashboard-lock-overlay" class="dashboard-lock-overlay hidden">
+          <div class="dashboard-lock-card">
+            <h2>Dashboard Kilitli</h2>
+            <p>Bu ekran sadece ADMIN rolüne açıktır.</p>
+          </div>
+        </div>
+        <div id="dashboard-content">
+          <h1>Material Management System</h1>
+          <p>Üretim, revizyon ve maliyet takibi için web arayüzü.</p>
+          <p>Sol üstteki menüden proje, katalog ve tarama ekranlarına geçebilirsiniz.</p>
+          <div class="kpi-grid">
+          <div class="kpi-card">
+            <span>Toplam Maliyet</span>
+            <strong id="kpi-total-cost">0.00</strong>
+          </div>
+          <div class="kpi-card">
+            <span>Toplam Satış Fiyatı</span>
+            <strong id="kpi-total-sales">0.00</strong>
+          </div>
+          <div class="kpi-card">
+            <span>Toplam Kar</span>
+            <strong id="kpi-total-profit">0.00</strong>
+          </div>
+          <div class="kpi-card">
+            <span>Kar Marjı</span>
+            <strong id="kpi-profit-margin">0.00%</strong>
+          </div>
+        </div>
+          <div class="dashboard-grid">
+            <div class="scan-log">
+              <h2>Proje Finans Özeti</h2>
+              <div class="inline-controls">
+                <input id="dashboard-search" type="text" placeholder="Proje no/açıklama ara" />
+                <select id="dashboard-risk-filter">
+                  <option value="">Risk: Tümü</option>
+                  <option value="RED">Kırmızı (&lt;%40)</option>
+                  <option value="BLUE">Mavi (%40 - %60)</option>
+                  <option value="GREEN">Yeşil (&gt;%60)</option>
+                  <option value="UNSPECIFIED">UNSPECIFIED</option>
+                </select>
+              </div>
+              <table id="dashboard-finance-table">
+                <thead>
+                  <tr>
+                    <th>Proje No</th>
+                    <th>Proje Açıklaması</th>
+                    <th>Risk Durumu</th>
+                    <th>Maliyet</th>
+                    <th>Satış</th>
+                    <th>Kar</th>
+                    <th>Marj</th>
+                  </tr>
+                </thead>
+                <tbody id="dashboard-finance-body"></tbody>
+              </table>
+            </div>
+            <div class="scan-log">
+              <h2>Yıllık Karlılık Özeti</h2>
+              <div class="inline-controls">
+                <select id="dashboard-year-select"></select>
+                <button id="dashboard-load-yearly">Yıllık Özeti Yükle</button>
+              </div>
+              <canvas id="dashboard-yearly-chart" width="1920" height="1080"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-projects" class="view">
+        <h1>Projeler</h1>
+        <p>Proje satırına tıklayarak ürünleri açın, ürüne tıklayarak parça detay panelini görüntüleyin.</p>
+        <div class="project-actions">
+          <button id="open-project-modal-btn">Yeni Proje Oluştur</button>
+          <div class="risk-filter-wrap">
+            <label for="project-risk-filter">Risk Filtresi:</label>
+            <select id="project-risk-filter">
+              <option value="">Tümü</option>
+              <option value="RED">Kırmızı (&lt;%40)</option>
+              <option value="BLUE">Mavi (%40 - %60)</option>
+              <option value="GREEN">Yeşil (&gt;%60)</option>
+              <option value="UNSPECIFIED">UNSPECIFIED</option>
+            </select>
+          </div>
+        </div>
+        <div class="project-layout single">
+          <div class="project-col">
+            <h2>Proje ve Ürün Yönetimi</h2>
+            <table id="projects-table">
+              <thead>
+                <tr>
+                  <th>Proje No</th>
+                  <th>Müşteri Adı</th>
+                  <th>Risk Durumu</th>
+                  <th>Döküman</th>
+                  <th>İşlemler</th>
+                </tr>
+              </thead>
+              <tbody id="project-table-body"></tbody>
+            </table>
+            <div class="project-parts-detail">
+              <h2>Ürün Parça Detayı</h2>
+              <div id="project-device-parts-panel" class="device-info">Tablodan bir proje ve ürün seçin.</div>
+              <table id="project-device-parts-table">
+                <thead>
+                  <tr>
+                    <th>Parça Kod</th>
+                    <th>Parça Adı</th>
+                    <th>Adet</th>
+                    <th>İşlem</th>
+                    <th>Satır Maliyet</th>
+                    <th>Son İşlem Yapan</th>
+                    <th>Tarih</th>
+                  </tr>
+                </thead>
+                <tbody id="project-device-parts-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-catalog" class="view">
+        <h1>Parça Kataloğu / QR</h1>
+        <p>Tüm parçalar burada yönetilir; QR etiket çıktısı buradan alınır.</p>
+        <div class="part-create">
+          <h2>Yeni Parça Ekle</h2>
+          <div class="part-create-grid">
+            <input id="part-stock-code" type="text" placeholder="Stok Kodu (opsiyonel)" />
+            <input id="part-name" type="text" placeholder="Materyal Adı" />
+            <input id="part-quantity" type="number" min="0" step="1" placeholder="Adet" />
+            <input id="part-manufacturer" type="text" placeholder="Üretici" />
+            <input id="part-cost" type="number" step="0.01" placeholder="Fiyat (TRY)" />
+            <div class="catalog-qr-row">
+              <input id="part-manufacturer-qr" type="text" placeholder="Üretici QR (manuel veya kamera)" />
+              <button id="scan-manufacturer-qr-btn" class="mini-btn" type="button">Üretici QR Oku</button>
+            </div>
+          </div>
+          <button id="create-part">Parçayı Kaydet</button>
+          <div id="catalog-qr-reader-wrap" class="catalog-qr-reader-wrap hidden">
+            <div id="catalog-qr-reader" class="qr-reader"></div>
+            <button id="stop-manufacturer-qr-btn" class="mini-btn danger" type="button">QR Okumayı Durdur</button>
+          </div>
+        </div>
+        <div class="part-list">
+          <h2>Tüm Parçalar</h2>
+          <div class="parts-toolbar">
+            <input id="parts-search-input" type="text" placeholder="Stok Kod, ad veya QR ID ile ara" />
+            <button id="refresh-parts">Listeyi Yenile</button>
+          </div>
+          <table id="parts-table">
+            <thead>
+              <tr>
+                <th>Stok Kod</th>
+                <th>Ad</th>
+                <th>Üretici</th>
+                <th>Adet</th>
+                <th>QR ID</th>
+                <th>Üretici QR</th>
+                <th>Maliyet</th>
+                <th>İşlem</th>
+              </tr>
+            </thead>
+            <tbody id="parts-tbody"></tbody>
+          </table>
+          <div class="print-help">
+            <strong>L6009 yazdırma için önerilen ayarlar:</strong>
+            <ul>
+              <li>Kağıt boyutu: <strong>A4</strong></li>
+              <li>Ölçek / Scale: <strong>%100</strong> veya <strong>Gerçek boyut (Actual size)</strong></li>
+              <li>\"Sayfaya sığdır\" / \"Fit to page\" seçenekleri: <strong>Kapalı</strong></li>
+              <li>Kenar boşlukları / Margins: <strong>Yok</strong> veya <strong>0 mm</strong></li>
+            </ul>
+          </div>
+        </div>
+        <div class="part-list">
+          <h2>Parça Fiyat Analizi</h2>
+          <p id="part-analysis-note">Bir parçanın "Analiz" butonuna basarak maliyet geçmişini görüntüleyin.</p>
+          <div id="part-analysis-meta" class="device-info"></div>
+          <canvas id="part-cost-chart" width="780" height="240"></canvas>
+          <div class="snapshot-note">
+            Not: Eski kullanım kayıtları, kullanım anındaki snapshot maliyet ile sabit kalır.
+          </div>
+        </div>
+      </section>
+
+      <section id="view-scan" class="view">
+        <h1>QR Tarama</h1>
+        <p>Tarama öncesi proje ve ürün/cihaz seçimi zorunludur.</p>
+        <div id="excel-import-wrap" class="excel-import-card hidden">
+          <h3 class="excel-import-title">Excel'den Parça Yükle</h3>
+          <p class="device-info">Revizesiz modda Excel dosyasından parça listesi yüklenebilir.</p>
+          <div class="excel-import-actions">
+            <input id="excel-file-input" type="file" accept=".xls,.xlsx" class="hidden" />
+            <button id="excel-import-btn" class="mini-btn success" type="button">Excel'den Yükle</button>
+          </div>
+        </div>
+        <div class="scan-layout">
+          <div class="scan-top">
+            <video id="camera" autoplay playsinline></video>
+            <div id="qr-reader" class="qr-reader hidden"></div>
+            <div class="scan-side">
+              <div id="depo-mode-wrap" class="depo-mode-card hidden">
+                <h3 class="depo-mode-title">DEPO Modu</h3>
+                <div class="depo-mode-options">
+                  <label class="depo-mode-option">
+                    <input type="radio" name="depo-scan-mode" value="REVIZESIZ" checked />
+                    <span class="depo-mode-label">Revizesiz ürün ekle</span>
+                  </label>
+                  <label class="depo-mode-option">
+                    <input type="radio" name="depo-scan-mode" value="REVIZELI" />
+                    <span class="depo-mode-label">Revizeli ürün ekle</span>
+                  </label>
+                </div>
+              </div>
+              <div class="scan-actions">
+                <button id="start-scan">QR Okut</button>
+                <button id="stop-scan" disabled>Kamerayı Durdur</button>
+              </div>
+              <div id="scan-status-text" class="device-info" role="status" aria-live="polite">Önce proje ve ürün/cihaz seçin.</div>
+              <div class="device-form">
+                <h2>Tarama Bağlamı</h2>
+                <div class="scan-project-combobox">
+                  <label for="scan-project-combobox" class="scan-context-label">Proje</label>
+                  <input id="scan-project-combobox" type="text" placeholder="Proje seç / ara" autocomplete="off"
+                    role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-autocomplete="list"
+                    aria-controls="scan-project-dropdown" />
+                  <div id="scan-project-dropdown" class="scan-dropdown hidden" role="listbox" aria-label="Proje listesi"></div>
+                </div>
+                <label for="scan-device-select" class="scan-context-label">Ürün / Cihaz</label>
+                <select id="scan-device-select" aria-label="Ürün veya cihaz seçin"></select>
+                <div class="inline-controls">
+                  <button id="scan-device-qr-btn" class="mini-btn success">Cihaz QR ile Seç</button>
+                  <button id="refresh-scan-context">Bağlamı Yenile</button>
+                  <button id="load-scan-device-parts">Ürün Parçalarını Yükle</button>
+                </div>
+                <div id="scan-device-info" class="device-info"></div>
+              </div>
+            </div>
+          </div>
+          <div class="scan-tables">
+            <div class="scan-log scan-log-full scan-parts-list">
+              <h2>BOM (Seçili Ürün)</h2>
+              <div class="device-info">
+                Cihaz Toplam Maliyet: <strong id="scan-device-total-cost">0.00</strong> |
+                Proje Toplam Maliyet: <strong id="scan-project-total-cost">0.00</strong>
+              </div>
+              <div class="scan-table-wrap">
+                <table id="scan-device-parts-table">
+                  <thead>
+                    <tr>
+                      <th title="Excel Kodu ve katalog Stok Kod ile eşleşir">Stok Kod</th>
+                      <th>Parça Adı</th>
+                      <th>Adet</th>
+                      <th>İşlem</th>
+                      <th>Satır Maliyet</th>
+                      <th>Son İşlem Yapan</th>
+                      <th>Aksiyonlar</th>
+                    </tr>
+                  </thead>
+                  <tbody id="scan-device-parts-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="scan-log scan-log-full scan-revision-list">
+              <h2>Revizyon Geçmişi</h2>
+              <div class="scan-table-wrap">
+                <table id="scan-revision-table">
+                  <thead>
+                    <tr>
+                      <th>Kişi</th>
+                      <th>Tarih</th>
+                      <th>İşlem</th>
+                      <th>Parça</th>
+                      <th>Not</th>
+                    </tr>
+                  </thead>
+                  <tbody id="scan-revision-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="excel-import-confirm-modal" class="modal hidden">
+      <div class="modal-card excel-import-modal-card">
+        <h2>Excel Yükleme Onayı</h2>
+        <p class="excel-import-confirm-intro">Aşağıdaki işlemler uygulanacak. Devam etmek istiyor musunuz?</p>
+        <div id="excel-confirm-bom-only-wrap" class="hidden">
+          <p class="excel-import-warning">Excel dosyanız ile eşleşmeyen kalemler var</p>
+          <p class="excel-import-confirm-desc">Aşağıdaki ürünler BOM listesinde mevcut ancak yüklediğiniz Excel dosyasında bulunmuyor. Excel dosyanızın doğru olduğundan emin olun.</p>
+          <div class="scan-table-wrap">
+            <table id="excel-confirm-bom-only-table">
+              <thead>
+                <tr>
+                  <th>Kod</th>
+                  <th>Açıklama</th>
+                  <th>BOM Adedi</th>
+                </tr>
+              </thead>
+              <tbody id="excel-confirm-bom-only-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div id="excel-confirm-to-mount-wrap" class="hidden">
+          <p class="excel-import-confirm-section-title">BOM'a eklenecekler</p>
+          <div class="scan-table-wrap">
+            <table id="excel-confirm-to-mount-table">
+              <thead>
+                <tr>
+                  <th>Kod</th>
+                  <th>Açıklama</th>
+                  <th>Mevcut Adet</th>
+                  <th>Excel Adedi</th>
+                  <th>Eklenecek</th>
+                </tr>
+              </thead>
+              <tbody id="excel-confirm-to-mount-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div id="excel-confirm-price-wrap" class="hidden">
+          <p class="excel-import-confirm-section-title">Fiyat güncellenecekler</p>
+          <div class="scan-table-wrap">
+            <table id="excel-confirm-price-table">
+              <thead>
+                <tr>
+                  <th>Kod</th>
+                  <th>Açıklama</th>
+                  <th>Eski Fiyat</th>
+                  <th>Yeni Fiyat</th>
+                </tr>
+              </thead>
+              <tbody id="excel-confirm-price-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div id="excel-confirm-missing-wrap" class="hidden">
+          <p class="excel-import-confirm-section-title">Katalogda bulunamayanlar</p>
+          <div class="scan-table-wrap">
+            <table id="excel-confirm-missing-table">
+              <thead>
+                <tr>
+                  <th>Kod</th>
+                  <th>Açıklama</th>
+                  <th>Miktar</th>
+                  <th>Birim Fiyat</th>
+                </tr>
+              </thead>
+              <tbody id="excel-confirm-missing-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="inline-controls">
+          <button id="excel-confirm-apply-btn" type="button" class="mini-btn success">Onayla ve Uygula</button>
+          <button id="excel-confirm-cancel-btn" type="button">İptal</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="excel-import-modal" class="modal hidden">
+      <div class="modal-card excel-import-modal-card">
+        <h2>Excel Yükleme Sonucu</h2>
+        <div id="excel-import-summary" class="device-info"></div>
+        <div id="excel-import-missing-wrap" class="hidden">
+          <p class="excel-import-warning">Excelinizde aşağıdaki ürünler bulunamamıştır</p>
+          <div class="excel-import-missing-actions">
+            <button type="button" id="excel-add-all-btn" class="mini-btn success">Tamamını Ekle</button>
+          </div>
+          <div class="scan-table-wrap">
+            <table id="excel-import-missing-table">
+              <thead>
+                <tr>
+                  <th>Kod</th>
+                  <th>Açıklama</th>
+                  <th>Miktar</th>
+                  <th>Birim Fiyat</th>
+                  <th>İşlem</th>
+                </tr>
+              </thead>
+              <tbody id="excel-import-missing-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div id="excel-import-failed-wrap" class="hidden">
+          <p class="excel-import-warning">Aşağıdaki parçalar montajlanamadı</p>
+          <div class="scan-table-wrap">
+            <table id="excel-import-failed-table">
+              <thead>
+                <tr>
+                  <th>Kod</th>
+                  <th>Açıklama</th>
+                  <th>Miktar</th>
+                  <th>Hata</th>
+                </tr>
+              </thead>
+              <tbody id="excel-import-failed-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="inline-controls">
+          <button id="excel-import-modal-close-btn" type="button">Kapat</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="qr-modal" class="modal hidden">
+      <div class="modal-card">
+        <h2>QR Bul / Oluştur</h2>
+        <p id="qr-modal-context"></p>
+        <div class="inline-controls">
+          <input id="qr-modal-search-input" type="text" placeholder="Parça kodu/adı ile ara" />
+          <button id="qr-modal-search-btn">Ara</button>
+        </div>
+        <div id="qr-modal-results"></div>
+        <div class="modal-create">
+          <h3>Eşleşme Yoksa Yeni Parça</h3>
+          <input id="qr-modal-new-code" type="text" placeholder="Yeni parça kodu" />
+          <input id="qr-modal-new-name" type="text" placeholder="Yeni parça adı" />
+          <button id="qr-modal-create-btn">Parça Oluştur ve Devam Et</button>
+        </div>
+        <button id="qr-modal-close-btn">Kapat</button>
+      </div>
+    </div>
+
+    <div id="project-modal" class="modal hidden">
+      <div class="modal-card">
+        <h2 id="project-modal-title">Yeni Proje Oluştur</h2>
+        <div class="inline-form project-modal-form">
+          <input id="project-modal-no" type="text" placeholder="Proje No" />
+          <input id="project-modal-customer-name" type="text" placeholder="Müşteri Adı" />
+          <input id="project-modal-invoice-price" type="number" step="0.01" placeholder="Fatura Fiyatı (TRY)" />
+        </div>
+        <div class="inline-controls">
+          <button id="project-modal-save-btn">Proje Oluştur</button>
+          <button id="project-modal-close-btn">Kapat</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="project-device-modal" class="modal hidden">
+      <div class="modal-card">
+        <h2 id="project-device-modal-title">Projeye Ürün Ekle</h2>
+        <p id="project-device-modal-context" class="device-info"></p>
+        <div class="inline-form project-modal-form">
+          <input id="project-device-modal-model-code" type="text" placeholder="Model Kodu" />
+          <input id="project-device-modal-model-name" type="text" placeholder="Model Açıklaması" />
+          <input id="project-device-modal-quantity" type="number" min="1" step="1" placeholder="Ürün Adedi" />
+        </div>
+        <div class="inline-controls">
+          <button id="project-device-modal-save-btn">Ürünleri Ekle</button>
+          <button id="project-device-modal-close-btn">Kapat</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="operation-note-modal" class="modal hidden">
+      <div class="modal-card">
+        <h2 id="operation-note-modal-title">Revizyon Notu</h2>
+        <p id="operation-note-modal-message" class="device-info">Bu işlem için revizyon notu zorunludur.</p>
+        <div class="inline-form">
+          <label for="operation-reason-input">İşlem sebebi:</label>
+          <input
+            id="operation-reason-input"
+            type="text"
+            list="operation-reason-datalist"
+            placeholder="Seçiniz veya yazınız"
+            autocomplete="off"
+          />
+          <datalist id="operation-reason-datalist">
+            <option value="Arızalı parça" />
+            <option value="Yanlış montaj" />
+            <option value="Değişim/Revizyon" />
+            <option value="Stok düzeltmesi" />
+            <option value="Diğer" />
+          </datalist>
+        </div>
+        <textarea id="operation-note-input" placeholder="Revizyon notunu giriniz..." rows="3"></textarea>
+        <div class="inline-controls">
+          <button id="operation-note-ok-btn" class="success">Tamam</button>
+          <button id="operation-note-cancel-btn" type="button">İptal</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="device-qr-scan-modal" class="modal hidden">
+      <div class="modal-card">
+        <h2>Cihaz QR ile Seç</h2>
+        <p class="device-info">Cihaz QR kodunu okutun. Proje ve ürün otomatik seçilecektir.</p>
+        <div id="device-qr-reader-wrap" class="catalog-qr-reader-wrap">
+          <div id="device-qr-reader" class="qr-reader"></div>
+          <button id="device-qr-scan-stop-btn" class="mini-btn danger" type="button">Kapat</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="revision-modal" class="modal hidden">
+      <div class="modal-card">
+        <h2>Parça Revizyonu</h2>
+        <div id="revision-modal-info" class="device-info"></div>
+        <div class="inline-form">
+          <input id="revision-modal-old-qr" type="text" placeholder="Eski QR ID" disabled />
+          <input id="revision-modal-new-qr" type="text" placeholder="Yeni QR ID (opsiyonel)" />
+          <button id="revision-modal-scan-btn" class="mini-btn" type="button">QR Oku</button>
+        </div>
+        <textarea
+          id="revision-note-input"
+          placeholder="Revizyon notu (Zorunludur)"
+          rows="3"
+        ></textarea>
+        <div id="revision-qr-reader-wrap" class="catalog-qr-reader-wrap hidden">
+          <div id="revision-qr-reader" class="qr-reader"></div>
+          <button id="revision-modal-stop-scan-btn" class="mini-btn danger" type="button">QR Okumayı Durdur</button>
+        </div>
+        <div class="inline-controls">
+          <button id="revision-modal-confirm-btn" class="success">Revizyonu Uygula</button>
+          <button id="revision-modal-cancel-btn" type="button">İptal</button>
+        </div>
+      </div>
+    </div>
+
+    <section id="print-area"></section>
+
+    <div id="qr-read-toast" class="qr-read-toast hidden" role="alert" aria-live="polite">
+      <span class="qr-read-toast-icon">✓</span>
+      <span class="qr-read-toast-text">QR okundu</span>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="./app.js"></script>
+  </body>
+  </html>
+

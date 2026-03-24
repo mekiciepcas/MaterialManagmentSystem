@@ -1,0 +1,2 @@
+Depo kullanıcısı revizesiz modda iken adet arttırma azaltma kaldırma gibi işlemler sonucunda bomda listelenen işlem türü revizeli olarak gözüküyor revizesiz olmalıdır.
+tarama bağlamı proje seçme dropdown box üzerinde filtre mantığı uygulamıştık ancak seçili projeyi silerek aramaya çalıştığımızda sürekli proje adı kendini tamamlıyor ve silmek mümkün olmuyor.

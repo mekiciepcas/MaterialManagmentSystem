@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>MMS Kurulum Rehberi</title>
+  <link rel="stylesheet" href="doc-common.css" />
+</head>
+<body>
+  <header class="doc-header">
+    <img src="../EPC_logo1.png" alt="EPC Energy Power Conversion" />
+    <div class="doc-meta">
+      <strong>Material Management System</strong><br />
+      Kurulum Rehberi<br />
+      Hazırlayan: Mücahit Ekici
+    </div>
+  </header>
+
+  <div class="pdf-btn-wrap no-print">
+    <button class="pdf-btn" onclick="window.print()">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+      PDF'e Çevir
+    </button>
+  </div>
+
+  <h1>7. Kurulum Rehberi</h1>
+
+  <h2>7.1 Sunucu Bilgisi ve Portlar</h2>
+  <p>Ortak sunucu üzerinde çalışırken bileşenler şu adres ve portlarda çalışır:</p>
+  <table>
+    <tr><th>Bileşen</th><th>Adres / Port</th><th>Açıklama</th></tr>
+    <tr><td>Veritabanı</td><td>10.0.0.3:5432</td><td>PostgreSQL sunucu IP ve portu</td></tr>
+    <tr><td>Veritabanı adı</td><td>pricing</td><td>Kullanılan veritabanı</td></tr>
+    <tr><td>Uygulama sunucusu</td><td>4000</td><td>Backend API portu</td></tr>
+    <tr><td>Web arayüzü</td><td>8080</td><td>Frontend portu (Nginx/Caddy ile)</td></tr>
+    <tr><td>Alan adı (örnek)</td><td>epc.mms.local</td><td>Caddy ile tek adres üzerinden erişim</td></tr>
+  </table>
+  <p>Kullanıcılar tarayıcıda <code>http://10.0.0.3:8080</code> veya <code>http://epc.mms.local</code> adresini açarak sisteme girer.</p>
+
+  <h2>7.2 Gereksinimler</h2>
+  <ul>
+    <li>Node.js 18 veya üzeri</li>
+    <li>PostgreSQL 12 veya üzeri</li>
+    <li>Tarayıcı: Chrome, Edge, Firefox (kamera erişimi için HTTPS önerilir)</li>
+  </ul>
+
+  <h2>7.3 Veritabanı Kurulumu (Adım Adım)</h2>
+  <h3>Adım 1: PostgreSQL'e Bağlanın</h3>
+  <p>pgAdmin veya komut satırı ile 10.0.0.3:5432 adresine bağlanın. Veritabanı yönetici kullanıcısı ile giriş yapın.</p>
+  <h3>Adım 2: Veritabanını Oluşturun veya Kontrol Edin</h3>
+  <p><code>pricing</code> adında bir veritabanı oluşturun. CRM zaten bu veritabanını kullanıyorsa mevcut olanı kullanın.</p>
+  <h3>Adım 3: MMS Şemasını ve Tabloları Oluşturun</h3>
+  <p><code>backend/sql/schema_mms.sql</code> dosyasını açın ve PostgreSQL üzerinde çalıştırın. Bu işlem:</p>
+  <ul>
+    <li>mms bölümünü (şema) oluşturur</li>
+    <li>Tüm tabloları (projeler, cihazlar, parçalar vb.) oluşturur</li>
+    <li>Varsayılan kullanıcıları ekler</li>
+  </ul>
+  <h3>Adım 4: Migration Dosyalarını Uygulayın</h3>
+  <p>Varsa <code>backend/sql/</code> klasöründeki migration dosyalarını (örn. migration_rev08_*.sql) sırayla çalıştırın.</p>
+
+  <h2>7.4 Uygulama Sunucusu (Backend) Kurulumu</h2>
+  <ol>
+    <li>Proje klasörüne gidin: <code>cd backend</code></li>
+    <li>Bağımlılıkları yükleyin: <code>npm install</code></li>
+    <li>Ortam değişkenlerini ayarlayın (aşağıdaki tabloya bakın)</li>
+    <li>Geliştirme için: <code>npm run dev</code></li>
+    <li>Üretim için: <code>npm run start</code> veya pm2 gibi bir süreç yöneticisi ile</li>
+  </ol>
+
+  <h2>7.5 Ortam Değişkenleri</h2>
+  <table>
+    <tr><th>Değişken</th><th>Açıklama</th><th>Örnek Değer</th></tr>
+    <tr><td>PORT</td><td>API sunucu portu</td><td>4000</td></tr>
+    <tr><td>DB_HOST</td><td>Veritabanı sunucu IP</td><td>10.0.0.3</td></tr>
+    <tr><td>DB_PORT</td><td>Veritabanı portu</td><td>5432</td></tr>
+    <tr><td>DB_NAME</td><td>Veritabanı adı</td><td>pricing</td></tr>
+    <tr><td>DB_USER</td><td>Veritabanı kullanıcı adı</td><td>admin</td></tr>
+    <tr><td>DB_PASSWORD</td><td>Veritabanı şifresi</td><td>***</td></tr>
+    <tr><td>JWT_SECRET</td><td>Giriş anahtarı imzalama</td><td>güvenli-bir-anahtar</td></tr>
+  </table>
+
+  <h2>7.6 Web Arayüzü (Frontend) Dağıtımı</h2>
+  <p>Frontend statik dosyalardır (index.html, styles.css, app.js). Aşağıdaki yöntemlerden biriyle sunulabilir:</p>
+  <ul>
+    <li><strong>Nginx:</strong> root ile frontend klasörünü işaret edin; 8080 portunda dinleyin</li>
+    <li><strong>IIS:</strong> Statik site olarak yayınlayın</li>
+    <li><strong>Caddy:</strong> Proje kökündeki Caddyfile örneği; /api isteklerini 4000 portuna, diğerlerini 8080'e yönlendirir</li>
+    <li><strong>Backend ile birlikte:</strong> Express ile frontend klasörü statik olarak sunulabilir</li>
+  </ul>
+
+  <h2>7.7 Ortak Kullanım – Erişim Adresleri</h2>
+  <ul>
+    <li><strong>IP ile:</strong> <code>http://10.0.0.3:8080</code> (sunucu IP'si farklıysa güncelleyin)</li>
+    <li><strong>Alan adı ile:</strong> <code>http://epc.mms.local</code> (Caddy ve hosts dosyası ayarlıysa)</li>
+  </ul>
+  <p>Sol alt köşedeki sunucu adresi otomatik olarak <code>http://SUNUCU_IP:4000/api</code> formatında ayarlanır.</p>
+
+  <h2>7.8 Varsayılan Kullanıcılar</h2>
+  <p>İlk kurulumda şema aşağıdaki kullanıcıları ekler:</p>
+  <table>
+    <tr><th>Kullanıcı</th><th>Rol</th><th>Varsayılan Şifre</th></tr>
+    <tr><td>admin</td><td>Yönetici (ADMIN)</td><td>Admin123!</td></tr>
+    <tr><td>arge</td><td>Ar-Ge (ARGE)</td><td>Arge123!</td></tr>
+    <tr><td>depo</td><td>Depo (DEPO)</td><td>Depo123!</td></tr>
+    <tr><td>test</td><td>Test (TEST)</td><td>Test123!</td></tr>
+  </table>
+  <p><strong>Önemli:</strong> Üretim ortamında varsayılan şifreleri mutlaka değiştirin.</p>
+
+  <footer class="footer-note">
+    <strong>Hazırlayan:</strong> Mücahit Ekici | EPC Energy Power Conversion | MMS Dokümantasyon
+  </footer>
+</body>
+</html>

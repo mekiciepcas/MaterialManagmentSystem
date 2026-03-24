@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>MMS Yedekleme ve Güvenlik Planı</title>
+  <link rel="stylesheet" href="doc-common.css" />
+</head>
+<body>
+  <header class="doc-header">
+    <img src="../EPC_logo1.png" alt="EPC Energy Power Conversion" />
+    <div class="doc-meta">
+      <strong>Material Management System</strong><br />
+      Yedekleme ve Güvenlik Planı<br />
+      Hazırlayan: Mücahit Ekici
+    </div>
+  </header>
+
+  <div class="pdf-btn-wrap no-print">
+    <button class="pdf-btn" onclick="window.print()">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+      PDF'e Çevir
+    </button>
+  </div>
+
+  <h1>8. Yedekleme ve Güvenlik Planı</h1>
+
+  <h2>8.1 Giriş Nasıl Çalışır?</h2>
+  <p>Kullanıcı giriş ekranında kullanıcı adı ve şifre girer. Sunucu doğruladıktan sonra bir giriş anahtarı (token) üretir. Bu anahtar her istekte gönderilir; böylece sunucu kimin işlem yaptığını bilir. Şifreler veritabanında şifrelenmiş (hash) saklanır; doğrudan okunamaz.</p>
+
+  <h2>8.2 Yetkiler – Kim Ne Yapabilir?</h2>
+  <table>
+    <tr><th>Rol</th><th>Erişim</th></tr>
+    <tr><td>Yönetici (ADMIN)</td><td>Tüm ekranlar, özet panosu</td></tr>
+    <tr><td>Ar-Ge (ARGE)</td><td>Proje oluşturma, cihaz ekleme, finans güncelleme</td></tr>
+    <tr><td>Depo (DEPO)</td><td>Tarama ekranı, parça okutma, revizesiz/revizeli ekleme</td></tr>
+    <tr><td>Test (TEST)</td><td>Tarama ekranı, revizyon (not zorunlu)</td></tr>
+  </table>
+
+  <h2>8.3 Veri Güvenliği</h2>
+  <ul>
+    <li><strong>Veritabanı bağlantısı:</strong> Uygulama sunucusu sadece gerekli yetkili DB kullanıcısı ile bağlanır</li>
+    <li><strong>mms bölümü:</strong> Okuma, yazma, güncelleme, silme yetkileri MMS kullanıcısında</li>
+    <li><strong>public bölümü:</strong> CRM entegrasyonu için sadece okuma (SELECT) yetkisi</li>
+    <li><strong>PostgreSQL portu:</strong> Mümkünse sadece uygulama sunucularına açık olmalı; dış dünyaya sadece web portu (HTTP/HTTPS) açılmalı</li>
+  </ul>
+
+  <h2>8.4 Yedekleme Stratejisi</h2>
+  <table>
+    <tr><th>Yöntem</th><th>Açıklama</th></tr>
+    <tr><td>Günlük tam yedek</td><td>pg_dump ile tüm veritabanı yedeklenir</td></tr>
+    <tr><td>WAL arşivleme</td><td>İsteğe bağlı; daha sıkı veri kaybı süresi için</td></tr>
+    <tr><td>mms şeması yedek</td><td>Sadece MMS verileri: <code>pg_dump -n mms pricing &gt; mms_backup.sql</code></td></tr>
+  </table>
+
+  <h2>8.5 Yedekleme Adımları</h2>
+  <ol>
+    <li>Komut satırında: <code>pg_dump -h 10.0.0.3 -p 5432 -U admin -d pricing -n mms -F c -f mms_backup.dump</code></li>
+    <li>Veya SQL formatında: <code>pg_dump -h 10.0.0.3 -p 5432 -U admin -d pricing -n mms &gt; mms_backup.sql</code></li>
+    <li>Yedek dosyasını güvenli bir yere kopyalayın</li>
+  </ol>
+
+  <h2>8.6 Kurtarma Adımları</h2>
+  <ol>
+    <li><strong>Tam kurtarma:</strong> <code>pg_restore -h 10.0.0.3 -p 5432 -U admin -d pricing -n mms mms_backup.dump</code></li>
+    <li>Veya SQL dosyası ile: <code>psql -h 10.0.0.3 -p 5432 -U admin -d pricing -f mms_backup.sql</code></li>
+    <li><strong>Şema taşıma:</strong> mms şemasını farklı ortama (geliştirme/test) taşımak için yedekten geri yükleme yapılır</li>
+  </ol>
+
+  <h2>8.7 İzleme ve Loglama</h2>
+  <ul>
+    <li><strong>scan_events tablosu:</strong> Tüm tarama olayları (zaman, kullanıcı, okutulan kod, işlem) kaydedilir</li>
+    <li><strong>part_revision_notes tablosu:</strong> Revizyon notları, kim, ne zaman</li>
+    <li><strong>Sunucu logları:</strong> Her istek için zaman, kullanıcı, adres, durum kodu</li>
+  </ul>
+
+  <h2>8.8 Tarayıcı ve Cihaz Güvenliği</h2>
+  <ul>
+    <li><strong>Kamera erişimi:</strong> Kullanıcıdan açık izin alınır; tarayıcı izin penceresi gösterir</li>
+    <li><strong>HTTPS:</strong> Özellikle mobil cihazlarda güvenli bağlantı önerilir</li>
+    <li><strong>Form doğrulama:</strong> Hem ekranda hem sunucuda eksik/hatalı bilgi kontrol edilir</li>
+    <li><strong>Kritik işlemler:</strong> Silme, büyük revizyon değişikliklerinde kullanıcı onayı istenir</li>
+  </ul>
+
+  <h2>8.9 Gelecek Geliştirmeler</h2>
+  <ul>
+    <li>Kurumsal dizin (LDAP/AD) ile tek tıkla giriş</li>
+    <li>Kapsamlı denetim kaydı (tüm ekleme/silme/güncelleme önce/sonra)</li>
+    <li>Sunucu yatay ölçeklenmesi</li>
+    <li>PostgreSQL okuma kopyası (read-replica)</li>
+  </ul>
+
+  <footer class="footer-note">
+    <strong>Hazırlayan:</strong> Mücahit Ekici | EPC Energy Power Conversion | MMS Dokümantasyon
+  </footer>
+</body>
+</html>

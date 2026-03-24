@@ -1,0 +1,3 @@
+Projeler kısmında ürün parça detay tablosunu sayfanın altına doğru sıralayalım ve sütun isimleri ve tablo görünümü düzgün olsun.
+Parçalarda oluşturulan etiketler indirilebilir görsel olsun bu tam çözüm olmadı sanki.
+Tarama kısmında var olan parçaların butonları düzgün ve mantıklı çalışmıyor hem de sütun isimleri ve tablo görünümünü düzgün hale getirelim. ayrıca adet arttırma azaltma yöntemi yeni satır açmamalı  adet sayısını arttırıp azaltmalıdır.  revize butonu da current user bilgisini almalı ve kesinlikle revize notu talep edilmelidir.

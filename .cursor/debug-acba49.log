@@ -1,0 +1,5 @@
+{"sessionId":"acba49","runId":"pre-fix","hypothesisId":"H1_H2","location":"frontend/app.js:isDepoRevizesizMode","message":"Evaluate isDepoRevizesizMode","data":{"role":"DEPO","depoMode":"REVIZESIZ"},"timestamp":1773053953515}
+{"sessionId":"acba49","runId":"pre-fix","hypothesisId":"H1_H2","location":"frontend/app.js:isDepoRevizesizMode","message":"Evaluate isDepoRevizesizMode","data":{"role":"DEPO","depoMode":"REVIZESIZ"},"timestamp":1773054155191}
+{"sessionId":"acba49","runId":"pre-fix","hypothesisId":"H1_H2","location":"frontend/app.js:isDepoRevizesizMode","message":"Evaluate isDepoRevizesizMode","data":{"role":"DEPO","depoMode":"REVIZELI"},"timestamp":1773054158759}
+{"sessionId":"acba49","runId":"pre-fix","hypothesisId":"H1_H2","location":"frontend/app.js:isDepoRevizesizMode","message":"Evaluate isDepoRevizesizMode","data":{"role":"DEPO","depoMode":"REVIZELI"},"timestamp":1773054158759}
+{"sessionId":"acba49","runId":"pre-fix","hypothesisId":"H1_H2","location":"frontend/app.js:isDepoRevizesizMode","message":"Evaluate isDepoRevizesizMode","data":{"role":"DEPO","depoMode":"REVIZESIZ"},"timestamp":1773054188849}

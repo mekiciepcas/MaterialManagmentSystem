@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>MMS Mimari Doküman</title>
+  <link rel="stylesheet" href="doc-common.css" />
+</head>
+<body>
+  <header class="doc-header">
+    <img src="../EPC_logo1.png" alt="EPC Energy Power Conversion" />
+    <div class="doc-meta">
+      <strong>Materyal Yönetim Sistemi</strong><br />
+      Mimari Doküman<br />
+      Doküman Kodu: MMS-MIM-001 | Rev: 1.0<br />
+      Hazırlayan: Mücahit Ekici
+    </div>
+  </header>
+
+  <div class="pdf-btn-wrap no-print">
+    <button class="pdf-btn" onclick="window.print()">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+      PDF'e Çevir
+    </button>
+  </div>
+
+  <h1>1. Mimari Doküman</h1>
+
+  <h2>1.1 Doküman Bilgisi</h2>
+  <table>
+    <tr><th>Özellik</th><th>Değer</th></tr>
+    <tr><td>Doküman Adı</td><td>MMS Mimari Dokümanı</td></tr>
+    <tr><td>Doküman Kodu</td><td>MMS-MIM-001</td></tr>
+    <tr><td>Revizyon</td><td>1.0</td></tr>
+    <tr><td>Kapsam</td><td>Materyal Yönetim Sistemi (MMS) teknik mimarisi, bileşenler ve veri akışı</td></tr>
+    <tr><td>İlişkili Doküman</td><td>MMS-SRS-001 SRS, MMS-VT-001 Veritabanı Şeması, MMS-KUR-001 Kurulum Rehberi</td></tr>
+  </table>
+
+  <h2>1.2 Revizyon Geçmişi</h2>
+  <table>
+    <tr><th>Rev</th><th>Tarih</th><th>Değişiklik</th><th>Hazırlayan</th></tr>
+    <tr><td>1.0</td><td>-</td><td>İlk yayın</td><td>Mücahit Ekici</td></tr>
+  </table>
+
+  <h2>1.3 İçindekiler</h2>
+  <ol>
+    <li>Doküman Bilgisi</li>
+    <li>Revizyon Geçmişi</li>
+    <li>İçindekiler</li>
+    <li>Amaç ve Kapsam</li>
+    <li>Tanımlar ve Kısaltmalar</li>
+    <li>Referans Dokümanlar</li>
+    <li>Sistem Katmanları</li>
+    <li>Sunucu Yapısı ve Portlar</li>
+    <li>Katmanlar Arası Akış</li>
+    <li>Üretim Taraması Veri Akışı</li>
+    <li>Ortam Değişkenleri</li>
+  </ol>
+
+  <h2>1.4 Amaç ve Kapsam</h2>
+  <p><strong>Amaç:</strong> Bu doküman, MMS yazılımının teknik mimarisini, bileşenlerini ve veri akışını tanımlar; geliştirme ve operasyon ekipleri için referans oluşturur.</p>
+  <p><strong>Kapsam:</strong> Frontend, Backend, Veritabanı katmanları; sunucu yapılandırması; ortak sunucu kullanımı. Detaylı kurulum adımları Kurulum Rehberi'nde yer alır.</p>
+
+  <h2>1.5 Tanımlar ve Kısaltmalar</h2>
+  <table>
+    <tr><th>Terim</th><th>Açıklama</th></tr>
+    <tr><td>Frontend</td><td>Kullanıcı arayüzü; tarayıcıda çalışan web sayfası</td></tr>
+    <tr><td>Backend</td><td>Uygulama sunucusu; API ve iş kurallarını işleyen program</td></tr>
+    <tr><td>API</td><td>Application Programming Interface – Uygulama programlama arayüzü</td></tr>
+    <tr><td>BOM</td><td>Bill of Materials – Cihaz parça listesi</td></tr>
+  </table>
+
+  <h2>1.6 Referans Dokümanlar</h2>
+  <ul>
+    <li>MMS-SRS-001: MMS Yazılım Gereksinimleri (SRS)</li>
+    <li>MMS-VT-001: MMS Veritabanı Şema Dokümanı</li>
+    <li>MMS-KUR-001: MMS Kurulum Rehberi</li>
+  </ul>
+
+  <hr />
+  <h1>2. Mimari Genel Bakış</h1>
+
+  <h2>2.1 Sistem Katmanları</h2>
+  <p>MMS üç ana bölümden oluşur:</p>
+  <ul>
+    <li><strong>Kullanıcı ekranı (Frontend):</strong> Tarayıcıda açılan sayfa; projeler, katalog, tarama ekranları burada. Kamera ile QR okuma yapılır.</li>
+    <li><strong>Uygulama sunucusu (Backend):</strong> İstekleri işleyen program; veritabanına yazar, iş kurallarını uygular.</li>
+    <li><strong>Veritabanı (PostgreSQL):</strong> Tüm verilerin saklandığı yer. CRM verileri ve MMS verileri aynı veritabanında farklı bölümlerde tutulur.</li>
+  </ul>
+
+  <h2>2.2 Sunucu Yapısı ve Portlar</h2>
+  <p>Ortak sunucu üzerinde çalışırken bileşenler şu adres ve portlarda çalışır:</p>
+  <table>
+    <tr><th>Bileşen</th><th>Adres / Port</th><th>Açıklama</th></tr>
+    <tr><td>Veritabanı</td><td>10.0.0.3:5432</td><td>PostgreSQL sunucu IP ve portu</td></tr>
+    <tr><td>Veritabanı adı</td><td>pricing</td><td>Kullanılan veritabanı</td></tr>
+    <tr><td>Uygulama sunucusu</td><td>4000</td><td>Backend API portu</td></tr>
+    <tr><td>Web arayüzü</td><td>8080 veya Caddy</td><td>Kullanıcı ekranı</td></tr>
+    <tr><td>Alan adı (örnek)</td><td>epc.mms.local</td><td>Caddy ile yönlendirme</td></tr>
+  </table>
+
+  <h2>2.3 Katmanlar Arası Akış</h2>
+  <p>Kullanıcı ekranı → Uygulama sunucusu → Veritabanı sırasıyla veri alışverişi yapılır.</p>
+  <div class="diagram">
+    <svg viewBox="0 0 480 180" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+      <rect x="30" y="20" width="100" height="50" fill="#e3f2fd" stroke="#1976d2" rx="4"/>
+      <text x="80" y="48" text-anchor="middle" font-size="10">Kullanıcı</text>
+      <path d="M 140 45 L 180 45" stroke="#666" stroke-width="2" marker-end="url(#arr2)"/>
+      <rect x="190" y="20" width="100" height="50" fill="#e8f5e9" stroke="#388e3c" rx="4"/>
+      <text x="240" y="48" text-anchor="middle" font-size="10">Ekran</text>
+      <path d="M 300 45 L 340 45" stroke="#666" stroke-width="2"/>
+      <rect x="350" y="20" width="100" height="50" fill="#fff3e0" stroke="#f57c00" rx="4"/>
+      <text x="400" y="48" text-anchor="middle" font-size="10">Sunucu</text>
+      <path d="M 400 80 L 400 110" stroke="#666" stroke-width="2"/>
+      <rect x="350" y="120" width="100" height="50" fill="#fce4ec" stroke="#c2185b" rx="4"/>
+      <text x="400" y="148" text-anchor="middle" font-size="10">Veritabanı</text>
+      <defs><marker id="arr2" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#666"/></marker></defs>
+    </svg>
+  </div>
+
+  <h2>2.4 Üretim Taraması Veri Akışı</h2>
+  <p>Operatör parça QR okuttuğunda veri şu sırayla işlenir:</p>
+  <ol>
+    <li>Operatör cihaz ve parça QR'larını kameraya tutar</li>
+    <li>Ekran (Frontend) bu bilgiyi sunucuya gönderir</li>
+    <li>Sunucu (Backend) parçayı doğrular, maliyet bilgisini alır</li>
+    <li>Veritabanına "cihaza bu parça montajlandı" kaydı yazılır</li>
+  </ol>
+  <div class="diagram">
+    <svg viewBox="0 0 420 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+      <rect x="15" y="15" width="75" height="35" fill="#e3f2fd" stroke="#1976d2" rx="3"/>
+      <text x="52" y="35" text-anchor="middle" font-size="9">Operatör</text>
+      <rect x="15" y="60" width="75" height="35" fill="#e8f5e9" stroke="#388e3c" rx="3"/>
+      <text x="52" y="80" text-anchor="middle" font-size="9">Ekran</text>
+      <rect x="15" y="105" width="75" height="35" fill="#fff3e0" stroke="#f57c00" rx="3"/>
+      <text x="52" y="125" text-anchor="middle" font-size="9">Sunucu</text>
+      <rect x="15" y="150" width="75" height="35" fill="#fce4ec" stroke="#c2185b" rx="3"/>
+      <text x="52" y="170" text-anchor="middle" font-size="9">Veritabanı</text>
+      <path d="M 95 32 L 125 32" stroke="#666" stroke-width="1"/>
+      <path d="M 95 77 L 125 77" stroke="#666" stroke-width="1"/>
+      <path d="M 95 122 L 125 122" stroke="#666" stroke-width="1"/>
+      <text x="110" y="27" font-size="7">QR okut</text>
+      <text x="110" y="72" font-size="7">Gönder</text>
+      <text x="110" y="117" font-size="7">Kaydet</text>
+    </svg>
+  </div>
+
+  <h2>2.5 Ortam Değişkenleri</h2>
+  <p>Uygulama sunucusu çalışırken şu ayarlar kullanılır (kurulum rehberinde detaylı anlatılır):</p>
+  <ul>
+    <li><code>PORT</code> – Sunucu portu (4000)</li>
+    <li><code>DB_HOST</code> – Veritabanı IP (10.0.0.3)</li>
+    <li><code>DB_PORT</code> – Veritabanı portu (5432)</li>
+    <li><code>DB_NAME</code> – Veritabanı adı (pricing)</li>
+    <li><code>DB_USER</code> – Veritabanı kullanıcı adı</li>
+    <li><code>DB_PASSWORD</code> – Veritabanı şifresi</li>
+  </ul>
+
+  <footer class="footer-note">
+    <strong>Hazırlayan:</strong> Mücahit Ekici | EPC Energy Power Conversion | MMS Dokümantasyon | MMS-MIM-001 Rev 1.0
+  </footer>
+</body>
+</html>

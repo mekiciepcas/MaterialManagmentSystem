@@ -1,0 +1,18 @@
+# MMS - Material Management System
+# Port 8080 üzerinde HTTPS (self-signed sertifika)
+# Erişim: https://10.0.0.3:8080 veya https://epc.mms.local:8080 (hosts tanımlıysa)
+
+:8080 {
+    tls internal
+
+    # API isteklerini backend'e yönlendir
+    handle /api/* {
+        reverse_proxy 127.0.0.1:4000
+    }
+
+    # Frontend statik dosyaları
+    handle {
+        root * ./frontend
+        file_server
+    }
+}

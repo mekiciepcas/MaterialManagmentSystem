@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>MMS API Dokümantasyonu</title>
+  <link rel="stylesheet" href="doc-common.css" />
+</head>
+<body>
+  <header class="doc-header">
+    <img src="../EPC_logo1.png" alt="EPC Energy Power Conversion" />
+    <div class="doc-meta">
+      <strong>Material Management System</strong><br />
+      API Dokümantasyonu<br />
+      Hazırlayan: Mücahit Ekici
+    </div>
+  </header>
+
+  <div class="pdf-btn-wrap no-print">
+    <button class="pdf-btn" onclick="window.print()">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+      PDF'e Çevir
+    </button>
+  </div>
+
+  <h1>5. API Dokümantasyonu</h1>
+
+  <h2>5.1 API Ne İşe Yarar?</h2>
+  <p>API, ekranların arkasındaki sunucu işlemleridir. Kullanıcı bir butona bastığında veya liste açıldığında, ekran sunucuya istek gönderir; sunucu veritabanından veriyi alıp geri döner. Bu dokümanda bu işlem adresleri (endpoint) ve ne zaman kullanıldıkları açıklanır.</p>
+
+  <h2>5.2 Bağlantı Bilgisi</h2>
+  <ul>
+    <li><strong>Temel adres:</strong> <code>http://SUNUCU_IP:4000/api</code></li>
+    <li><strong>Ortak sunucu örneği:</strong> <code>http://10.0.0.3:4000/api</code></li>
+    <li><strong>Veri formatı:</strong> JSON</li>
+    <li><strong>Giriş sonrası:</strong> İsteklerde giriş anahtarı (Bearer token) gönderilir</li>
+  </ul>
+
+  <h2>5.3 Sağlık ve Giriş İşlemleri</h2>
+  <table>
+    <tr><th>İşlem</th><th>Adres</th><th>Ne Zaman Kullanılır?</th></tr>
+    <tr><td>GET</td><td>/api/health</td><td>Uygulama açılışında sunucu ve veritabanı bağlantısı kontrol edilir</td></tr>
+    <tr><td>POST</td><td>/api/auth/login</td><td>Giriş ekranında kullanıcı adı ve şifre gönderilir</td></tr>
+    <tr><td>GET</td><td>/api/auth/me</td><td>Oturum bilgisi alınır; giriş anahtarı ile</td></tr>
+  </table>
+
+  <h2>5.4 Proje İşlemleri</h2>
+  <table>
+    <tr><th>İşlem</th><th>Adres</th><th>Ne Zaman Kullanılır?</th></tr>
+    <tr><td>GET</td><td>/api/projects</td><td>Projeler ekranında liste yüklenir; arama, filtre, sayfa parametreleri gönderilir</td></tr>
+    <tr><td>POST</td><td>/api/projects</td><td>Yeni proje eklenir (Ar-Ge, Yönetici)</td></tr>
+    <tr><td>GET</td><td>/api/projects/:id</td><td>Bir projenin detayı açılır</td></tr>
+    <tr><td>GET</td><td>/api/projects/:id/devices</td><td>Proje satırı açıldığında cihaz listesi yüklenir</td></tr>
+    <tr><td>GET</td><td>/api/projects/:id/devices/:deviceId/parts</td><td>Cihaz seçildiğinde parça listesi yüklenir</td></tr>
+    <tr><td>PATCH</td><td>/api/projects/:id/financials</td><td>Satış fiyatı veya risk seviyesi güncellenir</td></tr>
+    <tr><td>GET</td><td>/api/projects/summary/costs</td><td>Özet panosunda finans kartları yüklenir</td></tr>
+    <tr><td>GET</td><td>/api/projects/summary/yearly?year=2026</td><td>Yıl bazlı özet tablosu yüklenir</td></tr>
+  </table>
+
+  <h2>5.5 Cihaz ve Parça İşlemleri</h2>
+  <table>
+    <tr><th>İşlem</th><th>Adres</th><th>Ne Zaman Kullanılır?</th></tr>
+    <tr><td>GET</td><td>/api/device-models</td><td>Cihaz ekleme formunda model listesi</td></tr>
+    <tr><td>POST</td><td>/api/device-models</td><td>Yeni cihaz modeli eklenir</td></tr>
+    <tr><td>GET</td><td>/api/device-models/:id/parts</td><td>Modelin parça listesi</td></tr>
+    <tr><td>POST</td><td>/api/device-models/:id/parts</td><td>Modele parça eklenir veya güncellenir</td></tr>
+    <tr><td>GET</td><td>/api/devices</td><td>Cihaz listesi; proje veya model filtresi ile</td></tr>
+    <tr><td>POST</td><td>/api/devices</td><td>Yeni cihaz eklenir</td></tr>
+    <tr><td>GET</td><td>/api/parts</td><td>Parça kataloğunda liste</td></tr>
+    <tr><td>POST</td><td>/api/parts</td><td>Yeni parça eklenir</td></tr>
+    <tr><td>GET</td><td>/api/parts/search?q=&deviceModelId=</td><td>Parça arama; QR Bul/Oluştur penceresinde</td></tr>
+    <tr><td>POST</td><td>/api/parts/:id/qr/ensure</td><td>Parça için QR kimliği garanti edilir</td></tr>
+    <tr><td>POST</td><td>/api/parts/:id/cost</td><td>Parça maliyeti güncellenir</td></tr>
+    <tr><td>GET</td><td>/api/parts/:id/cost/history</td><td>Parça maliyet geçmişi ve grafik</td></tr>
+  </table>
+
+  <h2>5.6 Tarama (Üretim) İşlemleri</h2>
+  <table>
+    <tr><th>İşlem</th><th>Adres</th><th>Ne Zaman Kullanılır?</th></tr>
+    <tr><td>POST</td><td>/api/scan/production/start</td><td>Cihaz QR okutulduğunda bağlam başlatılır</td></tr>
+    <tr><td>POST</td><td>/api/scan/production/part</td><td>Parça QR okutulduğunda montaj/sökme/revizyon kaydı yapılır</td></tr>
+    <tr><td>GET</td><td>/api/scan/production/revisions?deviceId=</td><td>Revizyon geçmişi tablosu yüklenir</td></tr>
+  </table>
+
+  <h2>5.7 Hata Kodları (Türkçe Açıklama)</h2>
+  <table>
+    <tr><th>Kod</th><th>Anlamı</th></tr>
+    <tr><td>400</td><td>Geçersiz istek – Eksik veya hatalı bilgi gönderilmiş</td></tr>
+    <tr><td>401</td><td>Giriş gerekli – Oturum süresi dolmuş veya giriş yapılmamış</td></tr>
+    <tr><td>403</td><td>Yetki yok – Bu işlem için yetkiniz yok</td></tr>
+    <tr><td>404</td><td>Bulunamadı – İstenen kayıt yok; QR okutulduğunda parça bulunamadıysa QR Bul/Oluştur penceresi açılır</td></tr>
+    <tr><td>409</td><td>Çakışma – Aynı kod veya benzersiz alan zaten var</td></tr>
+    <tr><td>500</td><td>Sunucu hatası – Beklenmeyen bir hata oluştu</td></tr>
+  </table>
+
+  <footer class="footer-note">
+    <strong>Hazırlayan:</strong> Mücahit Ekici | EPC Energy Power Conversion | MMS Dokümantasyon
+  </footer>
+</body>
+</html>

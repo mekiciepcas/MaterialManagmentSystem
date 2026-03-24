@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>MMS Kullanıcı Kılavuzu</title>
+  <link rel="stylesheet" href="doc-common.css" />
+</head>
+<body>
+  <header class="doc-header">
+    <img src="../EPC_logo1.png" alt="EPC Energy Power Conversion" />
+    <div class="doc-meta">
+      <strong>Materyal Yönetim Sistemi</strong><br />
+      Kullanıcı Kılavuzu<br />
+      Doküman Kodu: MMS-KK-001 | Rev: 1.0<br />
+      Hazırlayan: Mücahit Ekici
+    </div>
+  </header>
+
+  <div class="pdf-btn-wrap no-print">
+    <button class="pdf-btn" onclick="window.print()">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+      PDF'e Çevir
+    </button>
+  </div>
+
+  <h1>1. Kullanıcı Kılavuzu</h1>
+
+  <h2>1.1 Doküman Bilgisi</h2>
+  <table>
+    <tr><th>Özellik</th><th>Değer</th></tr>
+    <tr><td>Doküman Adı</td><td>MMS Kullanıcı Kılavuzu</td></tr>
+    <tr><td>Doküman Kodu</td><td>MMS-KK-001</td></tr>
+    <tr><td>Revizyon</td><td>1.0</td></tr>
+    <tr><td>Kapsam</td><td>Malzeme Yönetim Sistemi (MMS) kullanıcı işlemleri</td></tr>
+    <tr><td>Hedef Kitle</td><td>Yönetici, Ar-Ge, Üretim, Depo, Test kullanıcıları</td></tr>
+  </table>
+
+  <h2>1.2 İçindekiler</h2>
+  <ol>
+    <li>Doküman Bilgisi</li>
+    <li>Amaç ve Kapsam</li>
+    <li>Tanımlar ve Kısaltmalar</li>
+    <li>Sistem Genel Bakış</li>
+    <li>Erişim ve Bağlantı</li>
+    <li>Kullanıcı Rolleri ve Yetkiler</li>
+    <li>Süreç Tanımları</li>
+    <li>Kullanım Senaryoları</li>
+    <li>Adım Adım Prosedürler</li>
+    <li>Hata Durumları ve Çözümler</li>
+    <li>Ekler</li>
+  </ol>
+
+  <h2>1.3 Amaç ve Kapsam</h2>
+  <p><strong>Amaç:</strong> Bu kılavuz, MMS kullanıcılarının sistemi doğru ve güvenli şekilde kullanması için gerekli bilgileri sağlar.</p>
+  <p><strong>Kapsam:</strong> Giriş, proje yönetimi, parça kataloğu, üretim revizyonları, test revizyonları ve revizyon işlemleri. Kurulum ve teknik yapılandırma Kurulum Rehberi'nde yer alır.</p>
+
+  <h2>1.4 Tanımlar ve Kısaltmalar</h2>
+  <table>
+    <tr><th>Terim</th><th>Açıklama</th></tr>
+    <tr><td>Proje</td><td>Proje takibi yapılan müşteri siparişi ve iş paketi</td></tr>
+    <tr><td>Cihaz / Ürün</td><td>Proje altında üretilen sistemler</td></tr>
+    <tr><td>Parça</td><td>Cihaza alt kaleminde bulunan komponentler; QR veya barkod ile tanımlanır</td></tr>
+    <tr><td>Revizyon</td><td>Mevcut parçanın başka bir parça ile değiştirilmesi</td></tr>
+    <tr><td>Revizesiz</td><td>İlk işleme; parçanın cihaz kalemi olarak yapılan ilk tanımlaması</td></tr>
+    <tr><td>Revizeli</td><td>Değişiklik; parça daha önce tanımlanmış ancak daha sonra değiştirilmiş veya eklenmiş</td></tr>
+    <tr><td>Bağlam</td><td>Tarama sırasında seçilen proje ve cihaz</td></tr>
+    <tr><td>BOM</td><td>Bill of Materials – Cihaz modelinde olması gereken parça listesi</td></tr>
+  </table>
+
+  <h2>1.5 Sistem Genel Bakış</h2>
+  <p>MMS, UPS, redresör ve inverter cihazlarının üretiminde kullanılan parçaları QR/barkod ile takip eden web tabanlı bir uygulamadır. Proje → Cihaz → Parça hiyerarşisi üzerinden çalışır.</p>
+  <div class="diagram">
+    <svg viewBox="0 0 520 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+      <rect x="10" y="15" width="110" height="50" fill="#e3f2fd" stroke="#1976d2" rx="4"/>
+      <text x="65" y="42" text-anchor="middle" font-size="11">Proje</text>
+      <path d="M 130 40 L 170 40" stroke="#666" stroke-width="2" marker-end="url(#arr1)"/>
+      <rect x="180" y="15" width="110" height="50" fill="#e8f5e9" stroke="#388e3c" rx="4"/>
+      <text x="235" y="42" text-anchor="middle" font-size="11">Ürün/Cihaz</text>
+      <path d="M 300 40 L 340 40" stroke="#666" stroke-width="2"/>
+      <rect x="350" y="15" width="110" height="50" fill="#fff3e0" stroke="#f57c00" rx="4"/>
+      <text x="405" y="42" text-anchor="middle" font-size="11">Parçalar</text>
+      <defs><marker id="arr1" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#666"/></marker></defs>
+    </svg>
+  </div>
+
+  <h2>1.6 Erişim ve Bağlantı</h2>
+  <h3>1.6.1 Uygulama Adresleri</h3>
+  <table>
+    <tr><th>Ortam</th><th>Adres</th></tr>
+    <tr><td>Ortak sunucu (IP)</td><td><code>http://10.0.0.3:8080</code></td></tr>
+    <tr><td>Ortak sunucu (alan adı)</td><td><code>http://epc.mms.local</code></td></tr>
+    <tr><td>Yerel</td><td><code>http://localhost:8080</code></td></tr>
+  </table>
+  <h3>1.6.2 Sunucu Bağlantı Ayarı</h3>
+  <p>Sol alt köşede sunucu adresi görünür. Format: <code>http://SUNUCU_IP:4000/api</code>. Bağlantı hatası durumunda ağ yöneticisine başvurun.</p>
+
+  <h2>1.7 Kullanıcı Rolleri ve Yetkiler</h2>
+  <table>
+    <tr><th>Rol</th><th>Yetkiler</th><th>Kısıtlama</th></tr>
+    <tr><td>Yönetici (ADMIN)</td><td>Tüm ekranlar, özet panosu, maliyet/kar görüntüleme</td><td>Yok</td></tr>
+    <tr><td>Ar-Ge (ARGE)</td><td>Proje/cihaz oluşturma, finans güncelleme, parça kataloğu</td><td>Özet panosu kapalı</td></tr>
+    <tr><td>Depo (DEPO)</td><td>Tarama, montaj, sökme, revizyon; Depo Modu seçimi</td><td>Proje/cihaz oluşturamaz</td></tr>
+    <tr><td>Test (TEST)</td><td>Tarama, montaj, sökme, revizyon</td><td>Revizyon/sökme için not zorunlu</td></tr>
+  </table>
+
+  <hr />
+  <h1>2. Süreç Tanımları</h1>
+
+  <h2>2.1 Proje Oluşturma Süreci</h2>
+  <p><strong>Başlangıç:</strong> Ar-Ge veya Yönetici yeni proje tanımlamak ister.</p>
+  <p><strong>Adımlar:</strong> Yeni Proje Oluştur → Proje No, Müşteri Adı, Fatura Fiyatı gir → Kaydet.</p>
+  <p><strong>Sonuç:</strong> Proje listesinde görünür; cihaz eklenebilir.</p>
+
+  <h2>2.2 Cihaz Ekleme Süreci</h2>
+  <p><strong>Ön koşul:</strong> Proje mevcut olmalı.</p>
+  <p><strong>Adımlar:</strong> Proje seç → Cihaz Ekle → Model Kodu, Model Açıklaması, Adet gir → Kaydet.</p>
+  <p><strong>Sonuç:</strong> Her cihaz için benzersiz QR kodu üretilir; QR indir ile etiket alınabilir.</p>
+
+  <h2>2.3 Üretim Tarama Süreci</h2>
+  <p><strong>Ön koşul:</strong> Proje ve cihaz seçili olmalı.</p>
+  <p><strong>Akış:</strong></p>
+  <ol>
+    <li>Tarama Bağlamı: Proje ve cihaz seç (veya Cihaz QR ile Seç)</li>
+    <li>Ürün Parçalarını Yükle</li>
+    <li>Depo kullanıcısı: Revizesiz / Revizeli mod seç</li>
+    <li>QR Okut → Kamera aç → Parça QR'ı okut</li>
+    <li>Parça tanınır → Listeye eklenir; tanınmazsa QR Bul/Oluştur penceresi açılır</li>
+  </ol>
+
+  <h2>2.4 Revizyon Süreci</h2>
+  <p><strong>Ön koşul:</strong> Cihazda montajlı parça mevcut.</p>
+  <p><strong>Akış:</strong></p>
+  <ol>
+    <li>BOM tablosunda "Revize" butonuna tıkla</li>
+    <li>Revizyon penceresi açılır; eski parça bilgisi görünür</li>
+    <li>Yeni parça QR'ı okut veya manuel gir</li>
+    <li>Revizyon notu yaz (zorunlu)</li>
+    <li>Revizyonu Uygula</li>
+  </ol>
+  <p><strong>Sonuç:</strong> Üretimde depoda değişiklik yapıldığında, yeni parça olarak kaydedilir; Revizyon Geçmişi'nde görünür.</p>
+
+  <h2>2.5 Parça Bulunamadı (QR Bul/Oluştur) Süreci</h2>
+  <p><strong>Tetikleyici:</strong> Okutulan QR kodu sistemde tanımlı parça ile eşleşmez.</p>
+  <p><strong>Seçenekler:</strong></p>
+  <ol>
+    <li><strong> Parça katalog sekmesinde mevcut parçayı bul:</strong> Parça kodu/adı ile ara → İlgili QR etiket al→ Taramaya devam et</li>
+    <li><strong>Yeni parça oluştur:</strong> Yeni parça kodu ve adı gir → Parça Oluştur ve Devam Et</li>
+    <li><strong>İptal:</strong> Kapat → Taramayı iptal et</li>
+  </ol>
+
+  <hr />
+  <h1>3. Kullanım Senaryoları</h1>
+
+  <h2>3.1 Senaryo A: Yönetici – Finans Özeti İnceleme</h2>
+  <p><strong>Amaç:</strong> Projelerin maliyet ve kar durumunu görmek.</p>
+  <ol>
+    <li>Giriş yap (Yönetici hesabı)</li>
+    <li>Dashboard'a tıkla</li>
+    <li>KPI kartlarında toplam maliyet, satış, kar, marj görüntüle</li>
+    <li>Proje Finans Özeti tablosunda proje bazlı detayları incele</li>
+    <li>Risk filtresi ile Kırmızı/Mavi/Yeşil projeleri filtrele (Kırmızı: Düşük marj ya da zarar, Mavi:Orta marj, Yeşil:Yüksek marj)</li>
+    <li>Yıllık Karlılık Özeti ile yıl seçip grafiği incele</li>
+  </ol>
+
+  <h2>3.2 Senaryo B: Ar-Ge – Yeni Proje ve Cihaz Tanımlama</h2>
+  <p><strong>Amaç:</strong> Yeni üretim projesi ve cihazları sisteme eklemek.</p>
+  <ol>
+    <li>Giriş yap (Ar-Ge hesabı)</li>
+    <li>Projeler → Yeni Proje Oluştur</li>
+    <li>Proje No, Müşteri Adı, Fatura Fiyatı gir → Proje Oluştur</li>
+    <li>Oluşan projeyi listeden seç (satıra tıkla)</li>
+    <li>Ürün Ekle → Model Kodu, Model Açıklaması, Adet gir → Ürünleri Ekle</li>
+    <li>Her cihaz için QR indir ile etiket al</li>
+  </ol>
+
+  <h2>3.3 Senaryo C: Depo – İlk Tanımlama (Revizesiz)</h2>
+  <p><strong>Amaç:</strong> Cihaza ilk kez parça tanımlamak.</p>
+  <ol>
+    <li>Giriş yap (Depo hesabı)</li>
+    <li>Tarama → Tarama Bağlamı'nda proje ve cihaz seç (veya Cihaz QR ile Seç)</li>
+    <li>Ürün Parçalarını Yükle</li>
+    <li>Depo Modu: "Revizesiz ürün ekle" seç</li>
+    <li>QR Okut → Kamera aç</li>
+    <li>Parça QR'ını okut → Parça listeye eklenir</li>
+    <li>Gerekirse tekrarla; bitince Kamerayı Durdur</li>
+  </ol>
+
+  <h2>3.4 Senaryo D: Depo – Parça Değişimi (Revizeli)</h2>
+  <p><strong>Amaç:</strong> Cihazdaki revize edilmesi gereken parçayı değiştirmek.</p>
+  <ol>
+    <li>Giriş yap (Depo hesabı)</li>
+    <li>Tarama → Proje ve cihaz seç → Ürün Parçalarını Yükle</li>
+    <li>Depo Modu: "Revizeli ürün ekle" seç</li>
+    <li>BOM tablosunda değiştirilecek parçanın "Revize" butonuna tıkla</li>
+    <li>Revizyon penceresinde: Yeni parça QR'ı okut (veya manuel gir)</li>
+    <li>Revizyon notu yaz (örn. "Adet Sayısı güncellendi")</li>
+    <li>Revizyonu Uygula</li>
+  </ol>
+
+  <h2>3.5 Senaryo E: Üretim – Revizyon (Not Zorunlu)</h2>
+  <p><strong>Amaç:</strong> Üretim sırasında parça değişikliği; not zorunludur.</p>
+  <ol>
+    <li>Giriş yap (Üretim hesabı)</li>
+    <li>Tarama → Bağlam seç → Ürün Parçalarını Yükle</li>
+    <li>Adet artırma, sökme veya revizyon yaparken sistem revizyon notu penceresi açar</li>
+    <li>İşlem sebebi seç (Tasarım Hatası, Yanlış montaj, vb.)</li>
+    <li>Not alanına açıklama yaz → Tamam</li>
+  </ol>
+  <h2>3.6 Senaryo F: Test – Revizyon (Not Zorunlu)</h2>
+  <p><strong>Amaç:</strong> Test sırasında parça değişikliği; not zorunludur.</p>
+  <ol>
+    <li>Giriş yap (Test hesabı)</li>
+    <li>Tarama → Bağlam seç → Ürün Parçalarını Yükle</li>
+    <li>Adet artırma, sökme veya revizyon yaparken sistem revizyon notu penceresi açar</li>
+    <li>İşlem sebebi seç (Tasarım hatası, Isınma Sorunu, Yanlış montaj, vb.)</li>
+    <li>Not alanına açıklama yaz → Tamam</li>
+  </ol>
+
+  <h2>3.7 Senaryo G: Parça Kataloğu – QR Etiket Yazdırma</h2>
+  <p><strong>Amaç:</strong> Parça için Avery L6009 etiketine QR basmak.</p>
+  <ol>
+    <li>Parça Katalog / QR → Tüm Parçalar listesinden parçayı bul</li>
+    <li>Etiket yazdır sütununda adet gir → Etiket yazdır</li>
+    <li>Yazdırma penceresi açılır; A4, %100 ölçek, kenar boşluğu yok önerilir</li>
+  </ol>
+
+  <h2>3.8 Senaryo H: Okutulan QR Tanınmadı</h2>
+  <p><strong>Amaç:</strong> Sistemde olmayan parça QR'ı okutulduğunda devam etmek.</p>
+  <ol>
+    <li>QR Bul/Oluştur penceresini aç.</li>
+    <li>Parça kodu veya adı ile ara → Sonuçtan doğru parçayı seç</li>
+    <li>Veya: Yeni parça kodu ve adı gir → Parça Oluştur ve Devam Et</li>
+    <li>Taramaya otomatik devam edilir</li>
+  </ol>
+
+  <hr />
+  <h1>4. Adım Adım Prosedürler</h1>
+
+  <h2>4.1 Projeler Ekranı</h2>
+  <ol>
+    <li>Üst menüden Projeler'e tıkla</li>
+    <li>Proje listesi tablo halinde görünür</li>
+    <li>Proje satırına tıkla → Altında cihaz listesi açılır</li>
+    <li>Cihaz satırına tıkla → Sayfanın en altında parça detay paneli açılır</li>
+    <li>Risk filtresi ile projeleri filtrele</li>
+    <li>Ar-Ge/Yönetici: Yeni Proje Oluştur, Cihaz Ekle butonları aktif diğer rollere erişim kısıtlandı.</li>
+    <li>Her cihaz: QR indir, Düzenle, Sil butonları</li>
+  </ol>
+
+  <h2>4.2 Parça Katalog / QR Ekranı</h2>
+  <ol>
+    <li>Üst menüden Parça Katalog / QR'a tıkla</li>
+    <li>Yeni Parça Ekle: Stok Kodu, Materyal Adı, Adet, Üretici, Fiyat gir → Parçayı Kaydet</li>
+    <li>Tüm Parçalar: Arama kutusu ile filtrele</li>
+    <li>Her parça: QR indir (adet), Düzenle, Sil, Analiz</li>
+    <li>Analiz: Parça maliyet geçmişi ve grafik</li>
+  </ol>
+
+  <h2>4.3 Tarama Ekranı – BOM Tablosu</h2>
+  <p>Seçili cihaza ait parçalar listelenir. Her satırda:</p>
+  <ul>
+    <li><strong>Adet +:</strong> Parça adedini 1 artırır</li>
+    <li><strong>Adet -:</strong> Parça adedini 1 azaltır</li>
+    <li><strong>Kaldır:</strong> Parçayı cihazdan tamamen çıkarır; revizyon notu istenir</li>
+    <li><strong>Revize:</strong> Parçayı başka parça ile değiştirir; yeni QR ve not zorunlu(Örn. 1008_10_XX Kartı yerine 1010_30_XX Kartı ile değiştirilecek)</li>
+  </ul>
+  <p>Revizesiz/Revize sütunu: Parçanın ilk tanımlama mı yoksa değişiklik mi olduğunu gösterir.</p>
+  <p>Revizesiz/Revize sütunu: Eğer Üretim veya test tarafından revize edilmişse dizayn değişikliği değil fiziki değişiklik olduğu sonucuna varılır.</p>
+  <hr />
+  <h1>5. Hata Durumları ve Çözümler</h1>
+
+  <table>
+    <tr><th>Durum</th><th>Olası Sebep</th><th>Çözüm</th></tr>
+    <tr><td>Giriş yapılamıyor</td><td>Yanlış kullanıcı adı/şifre</td><td>Bilgileri kontrol et; yöneticiye şifre sıfırlama talebi</td></tr>
+    <tr><td>Sunucuya bağlanılamıyor</td><td>Yanlış API adresi, sunucu kapalı, ağ sorunu</td><td>Sol alt adresi kontrol et; ağ yöneticisine danış</td></tr>
+    <tr><td>Dashboard görünmüyor</td><td>Yönetici değilsiniz</td><td>Dashboard sadece ADMIN rolüne açıktır</td></tr>
+    <tr><td>Yeni Proje butonu pasif</td><td>Ar-Ge veya Yönetici değilsiniz</td><td>Bu işlem ARGE/ADMIN yetkisi gerektirir</td></tr>
+    <tr><td>QR okunmuyor</td><td>Kamera izni, ışık, odak</td><td>Tarayıcı kamera iznini ver; QR'ı net tut; Kamerayı Durdur → tekrar QR Okut</td></tr>
+    <tr><td>Parça bulunamadı (QR)</td><td>QR sistemde tanımlı değil</td><td>QR Bul/Oluştur penceresinde ara veya yeni parça oluştur</td></tr>
+    <tr><td>Revizyon notu zorunlu</td><td>Test kullanıcısı veya Kaldır/Revize işlemi</td><td>İşlem sebebi seç, not yaz, Tamam</td></tr>
+    <tr><td>Proje/cihaz seçilmeden tarama</td><td>Bağlam eksik</td><td>Tarama Bağlamı'nda proje ve cihaz seç; Ürün Parçalarını Yükle</td></tr>
+  </table>
+
+  <hr />
+  <h1>6. Ekler</h1>
+
+  <h2>6.1 Revizyon Notu – İşlem Sebepleri</h2>
+  <p>Revizyon notu penceresinde seçilebilir sebepler:</p>
+  <ul>
+    <li>Hatalı parça</li>
+    <li>Yanlış montaj</li>
+    <li>Değişim/Revizyon</li>
+    <li>Stok düzeltmesi</li>
+    <li>Diğer</li>
+  </ul>
+
+  <h2>6.2 Avery L6009 Etiket Yazdırma Önerileri</h2>
+  <ul>
+    <li>Kağıt: A4</li>
+    <li>Ölçek: %100 veya Gerçek boyut</li>
+    <li>Sayfaya sığdır: Kapalı</li>
+    <li>Kenar boşlukları: Yok veya 0 mm</li>
+  </ul>
+
+  <footer class="footer-note">
+    <strong>Hazırlayan:</strong> Mücahit Ekici | EPC Energy Power Conversion | MMS Dokümantasyon | MMS-KK-001 Rev 1.0
+  </footer>
+</body>
+</html>
