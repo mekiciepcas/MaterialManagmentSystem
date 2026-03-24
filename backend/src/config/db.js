@@ -1,11 +1,19 @@
 const { Pool } = require('pg');
 
+function requireEnv(name) {
+  const value = process.env[name];
+  if (!value) {
+    throw new Error(`Missing required environment variable: ${name}`);
+  }
+  return value;
+}
+
 const pool = new Pool({
-  host: process.env.DB_HOST || '10.0.0.3',
-  port: Number(process.env.DB_PORT) || 5432,
-  user: process.env.DB_USER|| 'admin',
-  password: process.env.DB_PASSWORD|| 'admin123',
-  database: process.env.DB_NAME || 'pricing',
+  host: requireEnv('DB_HOST'),
+  port: Number(process.env.DB_PORT || 5432),
+  user: requireEnv('DB_USER'),
+  password: requireEnv('DB_PASSWORD'),
+  database: requireEnv('DB_NAME'),
 });
 
 module.exports = {

@@ -1,0 +1,34 @@
+# Dependencies
+**/node_modules/
+
+# Environment / secrets
+.env
+*.env
+**/.env
+**/*.pem
+**/*.key
+**/*.p12
+
+# Deployment and sensitive docs
+DEPLOYMENT*.md
+documentation/
+MMS Dökümantasyon/
+DOCS_*.md
+Caddyfile
+revizyonlar.md
+revizyonlar01.md
+revizyonlar02.md
+revizyonlar03.md
+revizyonlar04.md
+revizyonlar05.md
+revizyonlar06.md
+revizyonlar07.md
+revizyonlar08.md
+revizyonlar09.md
+revizyonlar10.md
+revizyonlar11.md
+revizyonlar12.md
+revizyonlar13.md
+revizyonlar14.md
+kullanıcı hash.md
+projesekmesi revizyonlar09.md
