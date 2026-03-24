@@ -1,8 +1,0 @@
-1.Cihazların proje kısmında adet kısmını belirliyorduk bildiğin üzere tarama kısmından da parçaları içine ekleyebiliyorduk ancak farkettiğim şey dashboard kısmında projelerdeki cihazların adet sayısına göre maliyeti arttırmıyoruz tek cihaz için maliyet hesaplamış oluyoruz.
-2.Bazı rollerde sadece revizyon yapabilme yetisi vardı ancak qr okutulduğunda revizyon notu olmadığı için qr okutamıyoruz dolayısıyla lütfen eğer bir revizyon ise ve qr okutulduysa bir pop up çıkartarak revizyon notu giriniz diyerek soralım.
-3.Tarama kısmında parça eklerken düzenlerken adet artması azaltması kaldırılması değiştirilmesi durumlarının tamamen revizyon geçmişi kısmında gözlemlenebilmesi gerekmektedir.
-4.REvizyon geçmişi kısmındaki işlem sütunu gerçeği bu şekilde düzgün yansıtmıyor. Ne işlem yapıldığını kullanıcıya soralım  ve "3. Maddedeki" tüm durumlarda bu sebepleri sorgulayalım revize notu kısmını da pop up olarak talep edelim.
-5. Projeler sekmesindeki projeleri proje numarasına göre büyükten küçüğe doğru sıralayalım.
-6. Her projenin her ürünü için benzersiz bir qr oluşturup bu qr indirilebilir yapabilir miyiz ayrıca tarama kısmında proje seçim kısmında da  qr ile hangi projenin hangi ürünü olduğunu belirleyebilir miyiz?
-7. Depo kullanıcısana tarama kısmında iki mod ekleyebilir miyiz? birinci mod revizesiz ürünler ekle ikinci mod revizeli ürün ekle gibi.
-8. Revizyon geçmişi kısmı sonrasına yani sayfanın altına sadece test rolü için cihaz tamamlanmıştır check box koyabiliriz. Ve sadece arge rolüne özel proje revizyonları dökümanlara işlenmiştir check boxu ekleyebilir miyiz argenin bu check boxu işaretlemesi sonucunda  projeler sekmesinde ilgili proje ve ürünün tamamlandığına dair bir sütun ekleyebilir miyiz?
